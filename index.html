@@ -1,1 +1,3661 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEX // Internet Master Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04060d;
+  --bg2: #080c18;
+  --bg3: #0c1220;
+  --green: #00e5ff;
+  --green-dim: rgba(0,229,255,0.12);
+  --green-glow: rgba(0,229,255,0.25);
+  --amber: #ffb300;
+  --amber-dim: rgba(255,179,0,0.1);
+  --red: #ff3d5a;
+  --red-dim: rgba(255,61,90,0.1);
+  --purple: #c77dff;
+  --purple-dim: rgba(199,125,255,0.1);
+  --teal: #00ffc8;
+  --teal-dim: rgba(0,255,200,0.1);
+  --pink: #ff6eb4;
+  --pink-dim: rgba(255,110,180,0.1);
+  --text: #b0c4d8;
+  --text-dim: #5a7088;
+  --text-bright: #e0eeff;
+  --border: rgba(0,229,255,0.08);
+  --border-hover: rgba(0,229,255,0.3);
+  --mono: 'Share Tech Mono', monospace;
+  --display: 'Orbitron', sans-serif;
+  --body: 'Rajdhani', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* SCANLINES */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  animation: scanline-h 4s linear infinite;
+}
+
+@keyframes scanline-h {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.logo-line {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.site-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 900;
+  color: var(--text-bright);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 14px;
+  text-shadow: 0 0 40px rgba(0,229,255,0.15);
+}
+
+.site-title span {
+  color: var(--green);
+  text-shadow: 0 0 20px var(--green);
+}
+
+.site-subtitle {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.site-subtitle .cursor {
+  display: inline-block;
+  width: 8px;
+  height: 13px;
+  background: var(--green);
+  margin-left: 3px;
+  animation: blink 1.1s step-end infinite;
+  vertical-align: middle;
+  box-shadow: 0 0 8px var(--green);
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.header-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-num {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green);
+  text-shadow: 0 0 12px rgba(0,229,255,0.4);
+}
+
+.meta-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ─── CONTROLS ─── */
+.controls {
+  padding: 28px 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(4,6,13,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--green);
+  pointer-events: none;
+}
+
+#search {
+  width: 100%;
+  padding: 12px 16px 12px 40px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-bright);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search::placeholder { color: var(--text-dim); }
+
+#search:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px rgba(0,229,255,0.2), 0 0 16px rgba(0,229,255,0.08);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.filter-btn.active {
+  background: var(--green-dim);
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 8px var(--green-glow);
+}
+
+/* ─── RESULTS COUNT ─── */
+.results-info {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 12px 0 0;
+  letter-spacing: 1px;
+}
+
+.results-info span { color: var(--green); }
+
+/* ─── CATEGORIES ─── */
+.categories { padding: 24px 0 60px; }
+
+.category {
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.category:hover { border-color: rgba(0,229,255,0.15); }
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: var(--bg2);
+  user-select: none;
+  transition: background 0.15s;
+  gap: 12px;
+}
+
+.cat-header:hover { background: var(--bg3); }
+
+.cat-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cat-icon {
+  font-family: var(--mono);
+  font-size: 13px;
+  width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cat-name {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cat-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.cat-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.cat-toggle {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-dim);
+  transition: transform 0.25s, color 0.15s;
+  line-height: 1;
+}
+
+.category.open .cat-toggle { transform: rotate(180deg); color: var(--green); }
+
+.cat-body {
+  display: none;
+  border-top: 1px solid var(--border);
+}
+
+.category.open .cat-body { display: block; }
+
+/* ─── TOOL ITEMS ─── */
+.tool-item {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.tool-item:last-child { border-bottom: none; }
+
+.tool-item:hover { background: rgba(0,229,255,0.025); }
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.tool-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tool-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  min-width: 24px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.tool-info { flex: 1; min-width: 0; }
+
+.tool-name {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.tool-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.tool-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+
+.tag-ai    { color: var(--green); border-color: rgba(0,229,255,0.3); background: var(--green-dim); }
+.tag-privacy { color: var(--amber); border-color: rgba(255,179,0,0.3); background: var(--amber-dim); }
+.tag-security { color: var(--red); border-color: rgba(255,61,90,0.3); background: var(--red-dim); }
+.tag-free  { color: var(--teal); border-color: rgba(0,255,200,0.3); background: var(--teal-dim); }
+.tag-money { color: var(--amber); border-color: rgba(255,179,0,0.3); background: var(--amber-dim); }
+.tag-osint { color: var(--purple); border-color: rgba(199,125,255,0.3); background: var(--purple-dim); }
+.tag-dev   { color: #61dafb; border-color: rgba(97,218,251,0.3); background: rgba(97,218,251,0.08); }
+.tag-creative { color: var(--pink); border-color: rgba(255,110,180,0.3); background: var(--pink-dim); }
+
+.tool-chevron {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  transition: transform 0.2s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.tool-item.open .tool-chevron { transform: rotate(180deg); color: var(--green); }
+
+/* ─── TOOL EXPANDED ─── */
+.tool-body {
+  display: none;
+  padding: 0 20px 20px 20px;
+  padding-left: calc(20px + 14px + 24px);
+}
+
+.tool-item.open .tool-body { display: block; }
+
+.tool-full-desc {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 16px;
+  padding-top: 4px;
+}
+
+.tutorial-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--green);
+  border-radius: 0 4px 4px 0;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.tutorial-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tutorial-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tutorial-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tutorial-steps li {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.tutorial-steps li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 8px 18px;
+  border: 1px solid var(--green);
+  border-radius: 2px;
+  color: var(--green);
+  text-decoration: none;
+  background: var(--green-dim);
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+
+.tool-link:hover {
+  background: rgba(0,229,255,0.2);
+  box-shadow: 0 0 12px var(--green-glow);
+  text-shadow: 0 0 8px var(--green);
+}
+
+.tool-link::after { content: '↗'; }
+
+.tool-note {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-left: 2px solid rgba(255,179,0,0.4);
+  background: var(--amber-dim);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ─── CATEGORY COLOR ACCENTS ─── */
+.cat-ai .cat-icon, .cat-ai .cat-name { color: var(--green); }
+.cat-ai { --cat-border: var(--green); }
+.cat-ai.open { border-color: rgba(0,229,255,0.25); }
+
+.cat-privacy .cat-icon, .cat-privacy .cat-name { color: var(--amber); }
+.cat-privacy.open { border-color: rgba(255,179,0,0.2); }
+
+.cat-osint .cat-icon, .cat-osint .cat-name { color: var(--purple); }
+.cat-osint.open { border-color: rgba(199,125,255,0.2); }
+
+.cat-security .cat-icon, .cat-security .cat-name { color: var(--red); }
+.cat-security.open { border-color: rgba(255,61,90,0.2); }
+
+.cat-finance .cat-icon, .cat-finance .cat-name { color: var(--amber); }
+.cat-finance.open { border-color: rgba(255,179,0,0.2); }
+
+.cat-automation .cat-icon, .cat-automation .cat-name { color: #7fff00; }
+.cat-automation.open { border-color: rgba(127,255,0,0.2); }
+
+.cat-creative .cat-icon, .cat-creative .cat-name { color: var(--pink); }
+.cat-creative.open { border-color: rgba(255,110,180,0.2); }
+
+.cat-freedb .cat-icon, .cat-freedb .cat-name { color: var(--teal); }
+.cat-freedb.open { border-color: rgba(0,255,200,0.2); }
+
+.cat-dev .cat-icon, .cat-dev .cat-name { color: #61dafb; }
+.cat-dev.open { border-color: rgba(97,218,251,0.2); }
+
+.cat-productivity .cat-icon, .cat-productivity .cat-name { color: #a8dadc; }
+.cat-productivity.open { border-color: rgba(168,218,220,0.2); }
+
+.cat-network .cat-icon, .cat-network .cat-name { color: var(--red); }
+.cat-network.open { border-color: rgba(255,61,90,0.2); }
+
+.cat-layers .cat-icon, .cat-layers .cat-name { color: #888; }
+.cat-layers.open { border-color: rgba(136,136,136,0.2); }
+
+/* ─── NO RESULTS ─── */
+.no-results {
+  text-align: center;
+  padding: 60px 0;
+  font-family: var(--mono);
+  color: var(--text-dim);
+  display: none;
+}
+
+.no-results-code { font-size: 28px; color: var(--red); margin-bottom: 12px; }
+.no-results-text { font-size: 12px; letter-spacing: 2px; }
+
+/* ─── FOOTER ─── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  margin-top: 40px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.footer-disclaimer {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  opacity: 0.5;
+  letter-spacing: 0.5px;
+}
+
+/* ─── UTILITY ─── */
+.hidden { display: none !important; }
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,229,255,0.4); }
+
+@media (max-width: 600px) {
+  .site-title { font-size: 26px; }
+  .cat-header { padding: 12px 14px; }
+  .tool-header { padding: 12px 14px; }
+  .tool-body { padding: 0 14px 16px 14px; }
+  .header-meta { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="container">
+  <div class="logo-line">// ARIACODEZ EXTENDED // v2.0.26 //</div>
+  <h1 class="site-title">INTER<span>NET</span> CODEX</h1>
+  <div class="site-subtitle">MASTER REFERENCE — TOOLS / TRICKS / INTELLIGENCE<span class="cursor"></span></div>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-num" id="total-tools">91</span>
+      <span class="meta-label">Total Entries</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-num">12</span>
+      <span class="meta-label">Categories</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-num">100%</span>
+      <span class="meta-label">Educational</span>
+    </div>
+  </div>
+</div>
+</header>
+
+<div class="controls">
+<div class="container">
+  <div class="search-wrapper">
+    <span class="search-icon">&gt;_</span>
+    <input type="text" id="search" placeholder="Search tools, websites, tricks..." autocomplete="off" spellcheck="false">
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="ai">AI Tools</button>
+    <button class="filter-btn" data-filter="privacy">Privacy</button>
+    <button class="filter-btn" data-filter="security">Security</button>
+    <button class="filter-btn" data-filter="osint">OSINT</button>
+    <button class="filter-btn" data-filter="money">Finance</button>
+    <button class="filter-btn" data-filter="free">Free</button>
+    <button class="filter-btn" data-filter="dev">Dev</button>
+    <button class="filter-btn" data-filter="creative">Creative</button>
+  </div>
+  <div class="results-info" id="results-info"></div>
+</div>
+</div>
+
+<main class="container">
+<div class="categories" id="categories-wrap">
+<div class="no-results" id="no-results">
+  <div class="no-results-code">404</div>
+  <div class="no-results-text">No entries found — refine your query</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 1: AI TOOLS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-ai" data-cat="ai">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[AI]</span>
+      <span class="cat-name">AI Tools &amp; Chatbots</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">14 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">01</span>
+          <div class="tool-info">
+            <div class="tool-name">ChatGPT Power Commands</div>
+            <div class="tool-desc">Hidden commands that completely change how ChatGPT responds to you</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Most people use ChatGPT like Google. These commands unlock what it was actually built to do. Military-grade briefing formats, forced real-time search, and permanent memory across every conversation.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Type /search before any prompt to force live web data (bypasses its training cutoff)</li>
+            <li>Type /reason to activate extended thinking mode — produces dramatically better output on complex problems</li>
+            <li>Start any message with "Remember:" to permanently program a fact or preference across all future chats</li>
+            <li>Use "BLUF:" at the start of your prompt — military "Bottom Line Up Front" — forces the answer first, zero fluff</li>
+            <li>Use "SITREP:" to get a structured intelligence-style briefing on any topic</li>
+            <li>Say "Think step by step" at the end of any hard problem — accuracy jumps significantly</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://chat.openai.com" target="_blank" rel="noopener">Open ChatGPT</a>
+        <div class="tool-note">⚠ Educational only. Some commands may behave differently across model versions.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">02</span>
+          <div class="tool-info">
+            <div class="tool-name">LMArena — Free AI Battle Arena</div>
+            <div class="tool-desc">Run the same prompt through every top AI simultaneously and compare outputs side-by-side</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Chat with two AI models simultaneously with identical prompts — GPT-4, Claude, Gemini, Llama, Mistral, and more. Vote on the winner. They get your voting data for model benchmarking; you get unlimited free access to every frontier model. The best way to actually test which AI is best for your specific use case.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to the site and type your prompt — it assigns two models randomly</li>
+            <li>Both respond simultaneously — read both without knowing which is which</li>
+            <li>Vote for the better response, then the models are revealed</li>
+            <li>Use "Direct Chat" mode to pick specific models and chat freely with no limits</li>
+            <li>Build a feel for which models excel at different task types (code vs creative vs reasoning)</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://lmarena.ai" target="_blank" rel="noopener">Open LMArena</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free privacy">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">03</span>
+          <div class="tool-info">
+            <div class="tool-name">Ollama — Run AI 100% Locally</div>
+            <div class="tool-desc">Download and run open-source AI models directly on your machine. No internet. No data collection.</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span><span class="tag tag-privacy">Privacy</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Ollama lets you run Llama 3, Mistral, Gemma, DeepSeek, Phi, and dozens of other open-source models directly on your laptop or desktop. Completely offline after download. Nothing is sent to any server. Perfect for sensitive work, privacy, or just not wanting to pay for API access.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Download Ollama from ollama.ai and install it (Mac, Windows, Linux all supported)</li>
+            <li>Open terminal and run: ollama run llama3 (downloads and starts the model)</li>
+            <li>To run a different model: ollama run mistral or ollama run deepseek-r1</li>
+            <li>Pull the Open WebUI for a ChatGPT-style interface: docker run -d -p 3000:8080 ghcr.io/open-webui/open-webui</li>
+            <li>Run models with more memory context: ollama run llama3 --num-ctx 8192</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://ollama.ai" target="_blank" rel="noopener">Open Ollama</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai creative">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">04</span>
+          <div class="tool-info">
+            <div class="tool-name">Claude.ai/Design — Figma Killer</div>
+            <div class="tool-desc">Anthropic's AI design tool that prototypes full websites, animations, and app mockups from a prompt</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-creative">Creative</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Claude.ai/design is Anthropic's answer to Figma. Describe an interface, an animation, or an app prototype and it generates live, interactive previews. Sketches come to life. It can create infomercials, working app prototypes, and fully animated websites — all from a single text prompt. Still in beta and already threatening an entire design industry.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Navigate to claude.ai/design (requires Claude account — free tier works)</li>
+            <li>Describe exactly what you want: "A landing page for a coffee shop with a dark theme, animated hero section, and pricing cards"</li>
+            <li>Click through to see the live interactive preview — not just an image, actual working HTML</li>
+            <li>Ask it to iterate: "Make the hero darker, add a parallax scroll effect, change the CTA button to orange"</li>
+            <li>Export the code directly for use in your own projects</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://claude.ai" target="_blank" rel="noopener">Open Claude</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">05</span>
+          <div class="tool-info">
+            <div class="tool-name">Perplexity AI — AI-Powered Search</div>
+            <div class="tool-desc">Real-time sourced answers instead of a wall of links. The Google replacement serious researchers use.</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Perplexity searches the live web and synthesizes answers with citations. Ask complex multi-part questions and get structured, sourced responses instead of 10 blue links. Deep Research mode (Pro) produces full research reports with dozens of sources in minutes. Best tool on the internet for research-heavy tasks.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to perplexity.ai — free tier has unlimited searches</li>
+            <li>Ask full questions like you would a researcher, not keyword fragments</li>
+            <li>Click any source citation to verify claims directly</li>
+            <li>Use "Focus" to limit to Academic, YouTube, Reddit, or News sources specifically</li>
+            <li>Pro's Deep Research runs 30+ searches automatically and produces a long-form report</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://perplexity.ai" target="_blank" rel="noopener">Open Perplexity</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">06</span>
+          <div class="tool-info">
+            <div class="tool-name">NotebookLM — AI That Reads Your Docs</div>
+            <div class="tool-desc">Upload any document and have a full conversation with it. Google's most underrated AI tool.</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Upload PDFs, Google Docs, YouTube links, websites, or audio files. NotebookLM reads all of it and becomes an expert on your content. Ask it questions, generate summaries, find contradictions between sources, or create study guides. The Audio Overview feature generates a two-person podcast-style discussion of your materials. Completely free.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to notebooklm.google.com and sign in with Google</li>
+            <li>Create a notebook and upload your sources (PDFs, docs, URLs, YouTube videos)</li>
+            <li>Use the chat on the right to ask questions — it cites exactly where it got each answer</li>
+            <li>Click "Audio Overview" to generate a realistic podcast discussion about your materials</li>
+            <li>Use the "Guide" feature to generate structured study notes automatically</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://notebooklm.google.com" target="_blank" rel="noopener">Open NotebookLM</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai dev">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">07</span>
+          <div class="tool-info">
+            <div class="tool-name">Claude Code — Terminal AI Agent</div>
+            <div class="tool-desc">Anthropic's command-line AI that builds entire apps, audits codebases, and runs autonomously</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-dev">Dev</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Claude Code is an agentic AI that lives in your terminal. Give it a goal and it reads files, writes code, runs commands, and builds multi-file projects autonomously. Used to build security auditors that scan GitHub for exposed API keys, UGC video pipelines, and full web applications — from a single prompt.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Install via npm: npm install -g @anthropic-ai/claude-code</li>
+            <li>Navigate to any project folder in your terminal and run: claude</li>
+            <li>Describe what you want it to build or fix in plain English</li>
+            <li>It reads all your files, writes code, and asks for confirmation before major changes</li>
+            <li>Add MCP plugins to give it 183+ cybersecurity tools (search "ariacodez pentest MCP" on GitHub)</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://claude.ai/code" target="_blank" rel="noopener">Open Claude Code</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">08</span>
+          <div class="tool-info">
+            <div class="tool-name">Manus AI — One-Prompt Local Tools</div>
+            <div class="tool-desc">AI agent that builds fully functional applications locally from a single text command</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Manus runs agents that browse the web, write code, and build tools autonomously on your machine. Used to build Bloomberg-level dark pool trading dashboards pulling real FINRA data — with a single prompt. Bloomberg charges thousands per month. Manus did it free.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to manus.im and create an account (1,000 free credits on signup)</li>
+            <li>Type your goal as a detailed prompt: "Build a dark pool volume tracker that pulls FINRA data and shows it vs public exchange volume in a chart"</li>
+            <li>Watch it browse, write code, and build the tool autonomously</li>
+            <li>Access the finished tool locally — it runs on your machine, not the cloud</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://manus.im" target="_blank" rel="noopener">Open Manus</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai money">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">09</span>
+          <div class="tool-info">
+            <div class="tool-name">Emergent — AI Agent Platform</div>
+            <div class="tool-desc">Build autonomous agents that run 24/7, find leads, build websites, and close clients on their own</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-money">Money</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Emergent lets you launch AI agents with one prompt. People are building entire agencies: the agent finds dentists with no websites, builds a custom site for each one, cold-emails them with a preview link, and negotiates on its own. Set it up once. It runs forever with zero babysitting.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to emergent.sh and create an account</li>
+            <li>Launch a new agent and describe its role and goal clearly</li>
+            <li>Connect it to Telegram so you can command it from your phone</li>
+            <li>Give it a target: "Find local plumbers in Salt Lake City with no website. Build them a site. Email the owner with a preview link."</li>
+            <li>Monitor results via the dashboard — the agent handles everything else</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://emergent.sh" target="_blank" rel="noopener">Open Emergent</a>
+        <div class="tool-note">⚠ For educational purposes. Follow all CAN-SPAM / email laws in your jurisdiction.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai money">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">10</span>
+          <div class="tool-info">
+            <div class="tool-name">Replit — Build Apps With Zero Code</div>
+            <div class="tool-desc">Describe any app in English — Replit AI builds and deploys it in seconds</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-dev">Dev</span><span class="tag tag-money">Money</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Replit's AI agent builds entire web applications from natural language descriptions. Type what you want, it writes the code, deploys it live, and you get a shareable URL. People have built cease-and-desist letter generators, SaaS tools with Stripe payments, and full apps — all without writing a line of code. Then they monetize them.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to replit.com, sign in, and click "Create Repl"</li>
+            <li>Choose "Start with AI" and describe your app in detail</li>
+            <li>The agent builds it — you can watch the code being written in real time</li>
+            <li>Ask it to add Stripe: "Add a Stripe checkout for $9.99/month" — it handles the integration</li>
+            <li>Deploy with one click — your app is live on a public URL instantly</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://replit.com" target="_blank" rel="noopener">Open Replit</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">11</span>
+          <div class="tool-info">
+            <div class="tool-name">Grok — Unfiltered Real-Time AI</div>
+            <div class="tool-desc">xAI's model with live access to X/Twitter, real-time news, and less guardrails than competitors</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Grok has access to the entire X (Twitter) firehose in real time — every post, trend, and news story as it happens. DeepSearch mode automatically runs multi-step web research. Tends to give more direct, less hedged answers than other models. Free tier gives access to Grok 3.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Access via x.ai/grok or directly in the X app</li>
+            <li>Enable DeepSearch for multi-step research on any topic</li>
+            <li>Ask it about breaking news — it pulls from the live tweet stream</li>
+            <li>Use "Think" mode for harder problems requiring step-by-step reasoning</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://x.ai/grok" target="_blank" rel="noopener">Open Grok</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">12</span>
+          <div class="tool-info">
+            <div class="tool-name">Blink.new / Shipclaw Agents</div>
+            <div class="tool-desc">Pre-built AI agents for finance, research, and business — connect to Telegram for 24/7 operation</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-money">Money</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Blink.new lets you spin up pre-built AI agents instantly. Pick a Finance &amp; Business Analyst agent, customize it with a "Michael Burry-inspired" strategy prompt, connect it to Telegram, and it texts you stock screener results, market opportunities, and trade reasoning every morning. Fully automated once set up.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to blink.new and sign in</li>
+            <li>Select "Finance & Business Analyst" from the agent templates</li>
+            <li>Customize the system prompt with your strategy preferences</li>
+            <li>Connect your Telegram handle so the agent can message you daily</li>
+            <li>Connect to Google Sheets for automated logging of every recommendation</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://blink.new" target="_blank" rel="noopener">Open Blink</a>
+        <div class="tool-note">⚠ Not financial advice. AI-generated stock picks require independent verification.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">13</span>
+          <div class="tool-info">
+            <div class="tool-name">v0.dev — UI From Text</div>
+            <div class="tool-desc">Vercel's AI generates complete, copy-paste-ready React component code from a description</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-dev">Dev</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Describe any UI component and v0 generates working React/Tailwind code you can paste directly into your project. Pricing cards, dashboards, auth forms, data tables — anything. A legitimate replacement for junior frontend work on standard components.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to v0.dev and sign in with Vercel account</li>
+            <li>Describe the component: "A dark-themed pricing card with three tiers, a highlighted pro plan, and a monthly/annual toggle"</li>
+            <li>It renders a live preview and shows the code simultaneously</li>
+            <li>Click "Code" to copy the raw React + Tailwind output</li>
+            <li>Iterate: "Make the highlight color green, add hover animations, change the font to monospace"</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://v0.dev" target="_blank" rel="noopener">Open v0.dev</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="ai free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left">
+          <span class="tool-num">14</span>
+          <div class="tool-info">
+            <div class="tool-name">Prompt Engineering Guide</div>
+            <div class="tool-desc">The complete free reference for getting dramatically better output from every AI model</div>
+            <div class="tool-tags"><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div>
+          </div>
+        </div>
+        <span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Chain-of-thought prompting, role assignment, few-shot examples, structured XML tags, and temperature control — these techniques alone are worth more than most $50 "AI courses." The prompting guide at promptingguide.ai is maintained by AI researchers and covers every technique with worked examples.</div>
+        <div class="tutorial-block">
+          <div class="tutorial-label">KEY TECHNIQUES</div>
+          <ul class="tutorial-steps">
+            <li>Role: "Act as a senior cybersecurity researcher with 15 years of experience" — completely changes tone and depth</li>
+            <li>Few-shot: Show 2-3 examples of the format you want before asking</li>
+            <li>Chain-of-thought: End any hard question with "Think step by step" — accuracy jumps dramatically</li>
+            <li>XML structure: Wrap instructions in &lt;instructions&gt; tags to separate them from content</li>
+            <li>Constrain output: "Respond only in JSON with keys: title, summary, tags" — forces structured output</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://www.promptingguide.ai" target="_blank" rel="noopener">Open Guide</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 2: PRIVACY & PHONE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-privacy" data-cat="privacy">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[PV]</span>
+      <span class="cat-name">Phone &amp; Privacy Checks</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">9 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Lock Your Voicemail PIN</div>
+          <div class="tool-desc">Most carriers ship with no PIN — anyone who spoofs your caller ID can listen to every voicemail</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">SS7 protocol vulnerabilities allow attackers to spoof your caller ID and call your carrier's voicemail access line. Without a PIN, they get instant access to every message you've ever received. Carriers don't enable PIN protection by default. Fix this in under 60 seconds.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO FIX</div>
+          <ul class="tutorial-steps">
+            <li>iPhone: Settings → Phone → Change Voicemail Password</li>
+            <li>Android: Phone app → Voicemail → Settings → Change PIN</li>
+            <li>Call your carrier directly (AT&T, Verizon, T-Mobile) and ask them to add a voicemail PIN</li>
+            <li>Use a PIN that is NOT your birthday, last 4 of your SSN, or address numbers</li>
+            <li>Consider switching to a visual voicemail app that stores messages locally instead</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://www.fcc.gov/consumers/guides/protecting-your-phone-number" target="_blank" rel="noopener">FCC Phone Security Guide</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">iPhone iMessage Share Audit</div>
+          <div class="tool-desc">Check every phone number and email that receives a copy of your iMessages right now</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Every email address and phone number in Settings → Messages → Send & Receive gets a full copy of every iMessage you send or receive. Old devices you traded in, family members who set up your phone, even yourself from a different account. Most people have never checked this list.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO CHECK</div>
+          <ul class="tutorial-steps">
+            <li>Open Settings on your iPhone</li>
+            <li>Tap Messages → Send & Receive</li>
+            <li>Review every email and number listed — each one receives ALL your iMessages</li>
+            <li>Tap to deselect any address that shouldn't be there</li>
+            <li>Also check: Settings → Apple ID → Devices to see every device signed into your account</li>
+          </ul>
+        </div>
+        <div class="tool-note">⚠ For educational and security awareness purposes only.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Find My — Location Sharing Audit</div>
+          <div class="tool-desc">See exactly who can track your real-time location right now — the list might surprise you</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Settings → Find My → Share My Location shows every person you've ever shared your location with who still has access. People accumulate this list over years — old partners, friends you've drifted from, family members you intended to share with temporarily. Check it now.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO AUDIT</div>
+          <ul class="tutorial-steps">
+            <li>Settings → [Your Name] → Find My → Share My Location</li>
+            <li>Tap "People" at the bottom — everyone on this list can see you in real time</li>
+            <li>Tap any name → tap "Stop Sharing My Location" to remove them</li>
+            <li>Also audit Google Maps: maps.google.com → Location Sharing tab</li>
+            <li>Check Snapchat Snap Map: it shares location to your friends list when the app is open</li>
+          </ul>
+        </div>
+        <div class="tool-note">⚠ For educational and safety awareness only.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">iPhone Call Forwarding Forensic Codes</div>
+          <div class="tool-desc">Hidden USSD codes that reveal and erase every forwarding rule on your SIM</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">USSD (Unstructured Supplementary Service Data) codes are direct commands to your carrier's network. These codes let you check and erase call forwarding rules without needing to log into anything. Attackers can set these rules to forward your calls and texts to another number in under 30 seconds.</div>
+        <div class="tutorial-block"><div class="tutorial-label">THE CODES (DIAL THESE IN YOUR PHONE APP)</div>
+          <ul class="tutorial-steps">
+            <li>*#21# → Shows if ALL calls are being forwarded (and to what number)</li>
+            <li>*#62# → Shows if calls are forwarded when your phone is off or no signal</li>
+            <li>*#67# → Shows if calls are forwarded when you don't answer</li>
+            <li>##002# → THE KILL SWITCH — erases every forwarding rule on your SIM instantly</li>
+            <li>*#61# → Shows the number your missed calls are being forwarded to</li>
+          </ul>
+        </div>
+        <div class="tool-note">⚠ Educational purposes only. Codes vary slightly by carrier and country.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">DNS Leak Test</div>
+          <div class="tool-desc">Check if your VPN is actually protecting you or silently leaking your real identity</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Even with a VPN active, DNS requests can bypass the VPN tunnel and reveal your real ISP and approximate location to every website you visit. This is called a DNS leak. DNS Leak Test checks this in seconds and tells you whether your VPN is actually doing its job.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO TEST</div>
+          <ul class="tutorial-steps">
+            <li>Connect your VPN, then go to dnsleaktest.com</li>
+            <li>Run the Extended Test</li>
+            <li>If you see your real ISP or home country in the results — you have a DNS leak</li>
+            <li>Fix: in VPN settings, enable "DNS leak protection" or "Custom DNS" and set to 1.1.1.1</li>
+            <li>Also check: ipleak.net for a comprehensive combined leak test</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://dnsleaktest.com" target="_blank" rel="noopener">Run DNS Test</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Browser Fingerprint Check</div>
+          <div class="tool-desc">See how uniquely trackable your browser is — even without cookies or a login</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Browser fingerprinting tracks you using your unique combination of screen resolution, installed fonts, GPU, audio stack, timezone, and browser plugins — no cookies required. Even with a VPN and cleared cookies, your fingerprint often remains consistent. Most users have a fingerprint unique to 1 in 100,000+ browsers.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO CHECK</div>
+          <ul class="tutorial-steps">
+            <li>Go to coveryourtracks.eff.org and run the test</li>
+            <li>It tells you how unique your fingerprint is and what's being tracked</li>
+            <li>For protection: use Firefox with uBlock Origin + Canvas Blocker extension</li>
+            <li>Brave Browser has built-in fingerprint randomization — best out-of-the-box option</li>
+            <li>Also check: amiunique.org for a detailed breakdown of every tracked attribute</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://coveryourtracks.eff.org" target="_blank" rel="noopener">Check Your Fingerprint</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy osint">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">Photo EXIF Metadata</div>
+          <div class="tool-desc">Every photo contains hidden data: exact GPS coordinates, device model, timestamp</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-osint">OSINT</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">EXIF data embedded in photos can include your precise GPS coordinates down to meters, camera make and model, the exact date and time, and even lens information. When you post a photo online, many platforms strip this — but many don't. Images sent via iMessage, email, and direct share often retain full EXIF data.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO VIEW / STRIP</div>
+          <ul class="tutorial-steps">
+            <li>View any photo's EXIF: go to exifdata.com and upload or paste URL</li>
+            <li>iPhone: Go to Photos → select photo → swipe up → location data is shown</li>
+            <li>Strip EXIF before sharing: on iPhone use the Share sheet → Options → turn off Location</li>
+            <li>Batch strip on Mac: select photos in Finder → Get Info, or use ImageOptim app</li>
+            <li>On Windows: right-click photo → Properties → Details → Remove Properties and Personal Information</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://exifdata.com" target="_blank" rel="noopener">View EXIF Data</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">08</span>
+          <div class="tool-info"><div class="tool-name">SIM Swap Attack Awareness</div>
+          <div class="tool-desc">The attack that bypasses all your 2FA and hands your accounts to an attacker in minutes</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">SIM swapping: an attacker calls your carrier, pretends to be you with basic personal info (found via OSINT), and convinces them to move your phone number to a SIM they control. Every SMS 2FA code — banking, email, crypto — now goes to them. Celebrities and crypto holders lose millions this way.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO PROTECT YOURSELF</div>
+          <ul class="tutorial-steps">
+            <li>Call your carrier and add a SIM lock PIN — a separate code required before any account changes</li>
+            <li>AT&T: "Extra Security" feature. Verizon: "Number Lock." T-Mobile: "SIM Protection"</li>
+            <li>NEVER use SMS 2FA for anything important — use Authy, Google Authenticator, or hardware keys</li>
+            <li>Use an authenticator app (TOTP) instead: even if they swap your SIM, they can't get your TOTP codes</li>
+            <li>Best option: YubiKey hardware security key — physically impossible to steal remotely</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://authy.com" target="_blank" rel="noopener">Get Authy 2FA</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">09</span>
+          <div class="tool-info"><div class="tool-name">Email Tracking Pixel Blocker</div>
+          <div class="tool-desc">Block the invisible 1x1 images that tell senders when you opened their email and what device you used</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Marketing emails embed tiny 1x1 transparent images. When you open the email, your device downloads the image from the sender's server — logging your IP, device type, location, email client, and exact open time. You get spam-scored. They know exactly who opens what.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO BLOCK</div>
+          <ul class="tutorial-steps">
+            <li>Gmail: install the PixelBlock Chrome extension (free, open source)</li>
+            <li>Apple Mail: Settings → Privacy → Protect Mail Activity — turns on by default on iOS 15+</li>
+            <li>Outlook: File → Options → Trust Center → Automatic Download → block all images</li>
+            <li>Best option: switch to HEY email (hey.com) — blocks all trackers by default</li>
+            <li>Or use SimpleLogin / AnonAddy to forward mail anonymously and never expose your real address</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://simplelogin.io" target="_blank" rel="noopener">SimpleLogin (Email Alias)</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 3: OSINT -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-osint" data-cat="osint">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[OS]</span>
+      <span class="cat-name">OSINT &amp; Intelligence</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">9 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="osint security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Have I Been Pwned</div>
+          <div class="tool-desc">Check if your email or username appeared in any known data breach — instant and free</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Troy Hunt's HIBP aggregates data from every major breach — LinkedIn, Adobe, RockYou, Twitter, and 700+ others — and lets you search your email instantly. Also lets you check specific passwords against 10B+ breached passwords without exposing your actual password (k-anonymity model).</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to haveibeenpwned.com and enter your email address</li>
+            <li>Review every breach it appears in — click each to see what data was exposed</li>
+            <li>Check Passwords tab: enter any password to see how many times it's appeared in breaches</li>
+            <li>Set up alerts: HIBP will email you the moment your address appears in a new breach</li>
+            <li>For every breach listed, change that password on every site where you reused it</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Check Breaches</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Sherlock — Username Hunter</div>
+          <div class="tool-desc">Search hundreds of social platforms simultaneously for any username — see every account that exists</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Sherlock is an open-source Python tool that takes a single username and searches 300+ social media platforms simultaneously. In seconds you get a full report of every account that exists under that handle. Used by journalists, investigators, and security researchers worldwide.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Install Python 3 and run: pip install sherlock-project</li>
+            <li>Run: sherlock [username] — replace [username] with the handle you're searching</li>
+            <li>It outputs every found account with the URL — stored in a .txt file automatically</li>
+            <li>No install option: use the online version at sherlock.futureboy.us</li>
+            <li>For multiple usernames at once: sherlock username1 username2 username3</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener">Sherlock on GitHub</a>
+        <div class="tool-note">⚠ Use only on accounts you have authorization to research. Educational purposes only.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Wayback Machine</div>
+          <div class="tool-desc">See any website as it looked at any point in history — deleted pages, old pricing, removed content</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">The Wayback Machine has archived 850+ billion web pages since 1996. Check what a company's website said last year. Find deleted articles. See old pricing before a company raised rates. Verify claims someone made on their website that they've since changed. The internet never actually deletes anything.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to web.archive.org and paste any URL into the search bar</li>
+            <li>The calendar shows every snapshot date — darker circles = more snapshots that day</li>
+            <li>Click any date to see the page as it looked that day</li>
+            <li>For quick access: type web.archive.org/web/*/[URL] directly in your browser</li>
+            <li>Install the Wayback Machine browser extension for instant access on any page</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://web.archive.org" target="_blank" rel="noopener">Open Wayback Machine</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Reverse Image Search (Yandex / TinEye)</div>
+          <div class="tool-desc">Trace where a photo came from, find higher resolution versions, identify people and locations</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Yandex reverse image search is significantly more powerful than Google for finding the original source of photos and for facial recognition across the web. TinEye specializes in finding exact or modified copies of images. Investigators use these to trace catfish profiles, verify photo authenticity, and find source content.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Yandex: go to yandex.com/images, click the camera icon, upload or paste image URL</li>
+            <li>TinEye: go to tineye.com and upload or paste URL — shows everywhere the image has appeared</li>
+            <li>Google: images.google.com → camera icon → works best for finding higher-res versions</li>
+            <li>For deepfake detection: use hivemoderation.com/deepfake-detection free tier</li>
+            <li>Chain searches: take a cropped portion of a photo and search again to find related images</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://yandex.com/images" target="_blank" rel="noopener">Yandex Image Search</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">WHOIS Lookup</div>
+          <div class="tool-desc">Find who owns any website — registration date, hosting provider, owner details</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Every domain has a public registration record. Older registrations (pre-2018) often contain real names, addresses, and email addresses before privacy guards became common. Even with privacy protection, WHOIS shows the registrar, creation date, name servers, and hosting infrastructure.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to whois.domaintools.com and enter any domain name</li>
+            <li>Check registration date — brand new domains on "legitimate" sites are a red flag</li>
+            <li>View hosting provider — useful for reporting abuse or tracing infrastructure</li>
+            <li>Use Reverse WHOIS to find all domains owned by a specific email address</li>
+            <li>Combine with crt.sh to find all subdomains associated with the domain</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://whois.domaintools.com" target="_blank" rel="noopener">WHOIS Lookup</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Google Dorks</div>
+          <div class="tool-desc">Advanced search operators that find exposed documents, cameras, login pages, and databases</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Google indexes everything — including things companies accidentally expose. Specific search operators let you find exposed admin panels, unprotected files, publicly accessible databases, and security camera feeds that are indexed by Google's crawler. The GHDB (Google Hacking Database) has thousands of documented queries.</div>
+        <div class="tutorial-block"><div class="tutorial-label">KEY OPERATORS</div>
+          <ul class="tutorial-steps">
+            <li>site:company.com filetype:pdf — all PDFs on a specific domain</li>
+            <li>intitle:"index of" passwords — find directory listings with password files</li>
+            <li>inurl:admin site:company.com — find admin login pages</li>
+            <li>filetype:env "DB_PASSWORD" — find accidentally exposed .env files with credentials</li>
+            <li>Full database: exploit-db.com/google-hacking-database (only use on systems you're authorized to test)</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://www.exploit-db.com/google-hacking-database" target="_blank" rel="noopener">GHDB Reference</a>
+        <div class="tool-note">⚠ Only use on systems you own or have explicit written authorization to test.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">Shodan — Search Engine for Devices</div>
+          <div class="tool-desc">A search engine for every internet-connected device — cameras, routers, servers, industrial systems</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Shodan continuously scans the entire internet and indexes what it finds: IP addresses, open ports, software versions, and service banners. It finds webcams running with no password, routers with default credentials, industrial control systems open to the public internet, and misconfigured databases. Security researchers use it constantly.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to shodan.io — free tier gives limited results; paid gives full access</li>
+            <li>Search "default password" to find devices using manufacturer defaults</li>
+            <li>Search "webcamXP" to find unsecured network cameras</li>
+            <li>Use it to check your own IP: search your public IP to see what Shodan sees</li>
+            <li>Shodan Monitor: set up alerts for when your IP/domain shows new open ports</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://shodan.io" target="_blank" rel="noopener">Open Shodan</a>
+        <div class="tool-note">⚠ Only use for authorized security research. Unauthorized access to systems is illegal.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">08</span>
+          <div class="tool-info"><div class="tool-name">Intelligence X (IntelX)</div>
+          <div class="tool-desc">Search dark web leaks, Telegram data dumps, and historical archives for emails and usernames</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">IntelX searches a massive archive of leaked databases, dark web content, and public records — going much deeper than Have I Been Pwned. It indexes Telegram dumps, paste sites, dark web forums, and historical data. Professionals use it for threat intelligence and investigating exposure after a breach.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to intelx.io — free tier provides limited results; paid gives full access</li>
+            <li>Search any email, username, domain, phone number, or IP</li>
+            <li>Review results by source type: paste sites, dark web, Telegram, etc.</li>
+            <li>Use for due diligence on people or companies you're about to do business with</li>
+            <li>Set up monitoring alerts for your own email to catch new breaches early</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://intelx.io" target="_blank" rel="noopener">Open IntelX</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="osint security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">09</span>
+          <div class="tool-info"><div class="tool-name">Email Header Analysis</div>
+          <div class="tool-desc">Trace where any email actually came from — even when the from address is completely spoofed</div>
+          <div class="tool-tags"><span class="tag tag-osint">OSINT</span><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Every email has a full routing history embedded in its headers — the real sending server IP, every relay it passed through, timestamps, and spam scores. The visible "From" address can be completely fake. The headers reveal the truth. MX Toolbox parses them into human-readable format.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO TRACE AN EMAIL</div>
+          <ul class="tutorial-steps">
+            <li>Gmail: open email → three dots → Show Original → copy everything</li>
+            <li>Outlook: open email → File → Properties → copy the text in "Internet Headers"</li>
+            <li>Paste all headers into mxtoolbox.com/EmailHeaders</li>
+            <li>Look for "Received: from" entries to trace the actual sending server</li>
+            <li>Check the originating IP in any IP lookup tool to find the country and ISP</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://mxtoolbox.com/EmailHeaders.aspx" target="_blank" rel="noopener">Email Header Analyzer</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 4: CYBERSECURITY -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-security" data-cat="security">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[CS]</span>
+      <span class="cat-name">Cybersecurity (Educational)</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">7 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">VirusTotal</div>
+          <div class="tool-desc">Scan any file or URL through 70+ antivirus engines simultaneously — instant and free</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">VirusTotal aggregates 70+ antivirus engines and lets you scan any file, URL, or hash. Upload a suspicious file or paste a link and see results from every engine in seconds. Community comments often reveal additional context. The Chrome extension lets you right-click any download to scan before opening.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to virustotal.com — no account needed for basic scans</li>
+            <li>Upload a file, paste a URL, or paste a file hash (MD5/SHA)</li>
+            <li>Green = clean, red = detected. Even 1-2 detections warrant caution</li>
+            <li>Install the VirusTotal browser extension for instant right-click scanning</li>
+            <li>For URLs: scan before visiting any suspicious link — it loads the page in a sandbox</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://virustotal.com" target="_blank" rel="noopener">Scan File or URL</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Kali Linux — Hacker OS</div>
+          <div class="tool-desc">The industry-standard operating system for ethical hackers with 600+ pre-installed security tools</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Kali Linux is the go-to OS for penetration testers and security researchers. It comes pre-loaded with Nmap, Metasploit, Wireshark, Burp Suite, John the Ripper, Aircrack-ng, and hundreds of other tools. Run it in a VM (VirtualBox or VMware) on any computer without affecting your main system.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO GET STARTED</div>
+          <ul class="tutorial-steps">
+            <li>Download VirtualBox (free) from virtualbox.org</li>
+            <li>Download Kali Linux VirtualBox image from kali.org/get-kali/#kali-virtual-machines</li>
+            <li>Import the .ova file into VirtualBox — no installation needed, just start it</li>
+            <li>Default credentials: kali / kali (change these immediately)</li>
+            <li>Start with TryHackMe (tryhackme.com) for guided beginner labs — completely legal</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://kali.org" target="_blank" rel="noopener">Get Kali Linux</a>
+        <div class="tool-note">⚠ Only use these tools on systems you own or have written authorization to test. Unauthorized use is a federal crime.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">crt.sh — SSL Certificate Recon</div>
+          <div class="tool-desc">Find every subdomain of any website using public SSL certificate logs</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-osint">OSINT</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Certificate Transparency logs are public records of every SSL certificate ever issued. crt.sh searches these logs and reveals every subdomain a domain has ever had a certificate for — including staging environments, internal tools, and infrastructure that companies want kept private.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to crt.sh and enter any domain: %.company.com</li>
+            <li>Review every subdomain that has ever had an SSL cert issued</li>
+            <li>Look for: staging., dev., admin., internal., api., beta. prefixes</li>
+            <li>Check if these subdomains are still live: ping [subdomain] or curl -I [subdomain]</li>
+            <li>Run your own domains to see what you're exposing</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://crt.sh" target="_blank" rel="noopener">Open crt.sh</a>
+        <div class="tool-note">⚠ For authorized security research only.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Bitwarden — Password Manager</div>
+          <div class="tool-desc">Free, open-source password manager with breach monitoring and password health reports</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Password reuse is the #1 security vulnerability for individuals. Bitwarden is free, open-source, and generates and stores unique 20-character passwords for every site. The Password Health report flags reused, weak, and breached passwords across your entire vault. It's been security-audited multiple times.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO SWITCH</div>
+          <ul class="tutorial-steps">
+            <li>Go to bitwarden.com and create a free account</li>
+            <li>Install the browser extension — it auto-fills passwords on every site</li>
+            <li>Import passwords from Chrome/Safari/1Password via Settings → Import Data</li>
+            <li>Run Reports → Password Health to find weak and reused passwords</li>
+            <li>Enable 2FA on your Bitwarden account with an authenticator app — this is critical</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://bitwarden.com" target="_blank" rel="noopener">Get Bitwarden</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security ai dev">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">GitHub Exposed Credentials Scanner</div>
+          <div class="tool-desc">Thousands of repos accidentally expose API keys, database passwords, and tokens in public commits</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-ai">AI</span><span class="tag tag-dev">Dev</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Developers accidentally commit .env files, config files, and credentials to public repos constantly. AWS keys, Stripe secrets, database connection strings — all exposed in public commits, sometimes for years. An AI security assistant built with Claude Code can audit any public repo and find them in seconds.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO AUDIT YOUR OWN CODE</div>
+          <ul class="tutorial-steps">
+            <li>Use GitHub's built-in Secret Scanning: repo Settings → Security → Secret scanning</li>
+            <li>Install truffleHog: pip install trufflehog — run against your own repos</li>
+            <li>Use gitleaks: github.com/gitleaks/gitleaks — scans git history for secrets</li>
+            <li>Add a .gitignore entry for .env, *.key, config.json, credentials.json</li>
+            <li>If you've exposed a key: immediately rotate it in the service provider dashboard, don't just delete the commit</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener">Gitleaks on GitHub</a>
+        <div class="tool-note">⚠ Only scan repositories you own or have authorization to audit.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Wireshark — Network Traffic Analyzer</div>
+          <div class="tool-desc">See every packet of data flowing through your network in real time — what your devices are actually saying</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Wireshark captures and analyzes every packet of network data passing through your machine. You can see what every app on your computer is sending, catch cleartext credentials on unencrypted connections, and understand how internet protocols actually work. The most powerful free network analysis tool ever made.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Download from wireshark.org and install (free on all platforms)</li>
+            <li>Select your network interface (Wi-Fi or Ethernet) and click the shark fin to start capturing</li>
+            <li>Use filters: http.request to see all HTTP traffic, dns to see every DNS lookup</li>
+            <li>Type "Follow TCP Stream" on any packet to read the full conversation</li>
+            <li>Look for http (not https) traffic — any credentials sent over HTTP are visible in plain text</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://wireshark.org" target="_blank" rel="noopener">Get Wireshark</a>
+        <div class="tool-note">⚠ Only capture traffic on networks you own or have explicit authorization to monitor.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">TryHackMe — Guided Ethical Hacking Labs</div>
+          <div class="tool-desc">Legal, sandboxed environments to learn real penetration testing skills from beginner to advanced</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">TryHackMe provides guided, browser-based labs where you hack intentionally vulnerable machines legally. Learning paths cover web security, network pentesting, OSINT, and malware analysis. Free tier gives access to a huge number of rooms. The fastest way to go from zero to CEH/OSCP-level skills.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO START</div>
+          <ul class="tutorial-steps">
+            <li>Go to tryhackme.com and create a free account</li>
+            <li>Start with the "Pre-Security" or "Complete Beginner" learning path</li>
+            <li>Every room runs in your browser — no VM setup required</li>
+            <li>Use their in-browser AttackBox or connect your own Kali VM via OpenVPN</li>
+            <li>After 20-30 rooms, move to HackTheBox for more realistic challenge machines</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://tryhackme.com" target="_blank" rel="noopener">Start Learning</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 5: TRADING & FINANCE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-finance" data-cat="money">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[$]</span>
+      <span class="cat-name">Trading &amp; Finance Intel</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">7 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="money free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">FINVIZ — Free Stock Screener</div>
+          <div class="tool-desc">Visual heatmap and filter-based screener showing every S&P 500 stock and dozens of metrics at once</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">FINVIZ's screener lets you filter stocks by PE ratio, volume, short float, insider ownership, chart pattern, earnings date, sector, market cap, and dozens of other metrics simultaneously. The heatmap shows every S&P 500 stock's performance as a color-coded square — the fastest overview of the entire market in one glance.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to finviz.com/screener.ashx — completely free, no account needed</li>
+            <li>Add filters: Market Cap = Large, P/E = Under 20, EPS Growth = Over 25% → instant filtered list</li>
+            <li>Use the Map tab for the heatmap — green = up, red = down, size = market cap</li>
+            <li>Click any ticker for a full chart, news, analyst ratings, and insider trades</li>
+            <li>Save custom screener URLs as bookmarks — they preserve your exact filter settings</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://finviz.com" target="_blank" rel="noopener">Open FINVIZ</a>
+        <div class="tool-note">⚠ Not financial advice. Do your own research before making any investment decisions.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money osint free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">SEC EDGAR — Insider Trading Database</div>
+          <div class="tool-desc">Every public company's filings, earnings, and insider buys/sells — completely free and real-time</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-osint">OSINT</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Every public company must file with the SEC. EDGAR contains 10-K annual reports, 10-Q quarterly reports, 8-K material events, and Form 4 insider transactions — which show exactly when executives are buying or selling their own stock. Executives must file within 2 days of a trade. This information is publicly available and free.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO TRACK INSIDERS</div>
+          <ul class="tutorial-steps">
+            <li>Go to sec.gov/cgi-bin/browse-edgar and enter any company ticker</li>
+            <li>Filter by Form 4 — these are all insider transaction disclosures</li>
+            <li>Cluster buying (multiple insiders buying at once) is the strongest bullish signal</li>
+            <li>For a cleaner interface: use openinsider.com which aggregates EDGAR Form 4 data</li>
+            <li>Set up RSS feeds or alerts for specific companies' new filings</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://efts.sec.gov/LATEST/search-index?q=%22form+4%22&dateRange=custom&startdt=2024-01-01&forms=4" target="_blank" rel="noopener">SEC Insider Filings</a>
+        <div class="tool-note">⚠ Not financial advice. Past insider buying does not guarantee future performance.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Unusual Whales — Options Flow & Congress Trades</div>
+          <div class="tool-desc">Track massive unusual options bets before big moves — and every trade Congress makes</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Unusual Whales tracks abnormally large options bets — the kind that often precede major price moves. It also aggregates every congressional stock trade (required by law under STOCK Act). Senators and representatives must disclose within 45 days. When a senator buys airline stocks before an airline bailout bill, this is where you see it.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to unusualwhales.com — free tier shows recent flow</li>
+            <li>Filter by: large premium, unusual IV, specific sectors, or specific tickers</li>
+            <li>Congressional trading: unusualwhales.com/politics shows all congressional trades</li>
+            <li>Look for cluster unusual flow — multiple large bets on the same direction = stronger signal</li>
+            <li>Pair with SEC filings to verify what insiders are doing simultaneously</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://unusualwhales.com" target="_blank" rel="noopener">Open Unusual Whales</a>
+        <div class="tool-note">⚠ Not financial advice. Options trading involves significant risk of total loss.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Polymarket — Prediction Market Trading</div>
+          <div class="tool-desc">Bet real money on real-world outcomes — elections, sports, economics — using crowd wisdom</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Polymarket is a decentralized prediction market where you trade on the outcome of real events. Prices reflect the crowd's probability estimate — and prediction markets have been more accurate than polls historically. AI bots using OpenClaw + Telegram + a strategy playbook can run 24/7 automated trading.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to polymarket.com and connect a wallet (USDC on Polygon chain)</li>
+            <li>Browse markets: elections, sports, economics, crypto, science</li>
+            <li>Buy YES or NO shares — price reflects implied probability (50¢ = 50% chance)</li>
+            <li>For automation: research OpenClaw or Polymarket's API for algorithmic trading</li>
+            <li>Start small to understand how markets resolve before committing real money</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://polymarket.com" target="_blank" rel="noopener">Open Polymarket</a>
+        <div class="tool-note">⚠ Not financial advice. This is real money betting with real loss risk. Not available in all jurisdictions.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">Dark Pool Data (FINRA)</div>
+          <div class="tool-desc">40% of all stock trades happen in private dark pools before the price moves in public markets</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Dark pools are private exchanges where institutional investors trade massive blocks of stock away from public markets. By the time you see the price move, they've already positioned. FINRA publishes weekly dark pool volume data for free. Use Manus AI to build a Bloomberg-style dashboard from this public data with one prompt.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO ACCESS</div>
+          <ul class="tutorial-steps">
+            <li>Go to finra.org/investors/investment-research/market-data for raw dark pool data</li>
+            <li>Look for "OTC Transparency" weekly reports — free download</li>
+            <li>Use Manus to build a visual dashboard: "Build a dark pool volume tracker using FINRA weekly OTC data"</li>
+            <li>Compare dark pool volume vs exchange volume — divergence can indicate institutional accumulation</li>
+            <li>Also use: stockanalysis.com/stocks/[ticker]/dark-pool for per-ticker dark pool history</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://www.finra.org/investors/investment-research/market-data" target="_blank" rel="noopener">FINRA Market Data</a>
+        <div class="tool-note">⚠ Dark pool data is delayed and not a reliable standalone trading signal. Not financial advice.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Macrotrends — Long-Term Financial Data</div>
+          <div class="tool-desc">Free historical charts for every major financial metric going back decades</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Macrotrends has free historical charts for interest rates, inflation, P/E ratios, revenue, EPS, GDP, housing data, commodity prices, and more — going back 100+ years in many cases. Useful for understanding where we are in market cycles and how current conditions compare to historical averages.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to macrotrends.net and search any company or economic indicator</li>
+            <li>For stocks: search [ticker] to get P/E ratio, revenue, EPS, and price charts with full history</li>
+            <li>For macro: search "S&P 500 PE ratio" to see current valuation vs historical average</li>
+            <li>Use the "% Change" view to compare rates of change across metrics</li>
+            <li>Download any chart as CSV for your own analysis</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://macrotrends.net" target="_blank" rel="noopener">Open Macrotrends</a>
+        <div class="tool-note">⚠ Not financial advice.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">Privacy.com — Virtual Debit Cards</div>
+          <div class="tool-desc">Generate unlimited virtual cards tied to your real account — each subscription gets its own card number</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-privacy">Privacy</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Privacy.com generates unique virtual card numbers tied to your real bank account. Set a spending limit per card. Pause or delete any card instantly if a merchant charges you unexpectedly. Every subscription gets its own dedicated card number — so canceling one subscription never affects others, and a breach at one merchant never exposes your real card.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to privacy.com and create an account (free, US-only)</li>
+            <li>Link your bank account via Plaid</li>
+            <li>Create a new card for any subscription — name it "Netflix Jan 2025" etc.</li>
+            <li>Set a monthly spending limit equal to the subscription cost — prevents overcharges</li>
+            <li>Pause the card at any time to stop future charges without needing to contact the merchant</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://privacy.com" target="_blank" rel="noopener">Get Virtual Cards</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 6: CREATIVE AI -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-creative" data-cat="creative">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[CR]</span>
+      <span class="cat-name">Creative AI Tools</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">8 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="creative ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Lovart AI + Seedance 2.0</div>
+          <div class="tool-desc">Put your face into a cinematic Hollywood fight scene from a single headshot and a text prompt</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Lovart AI's Seedance 2.0 model generates photorealistic AI video from a single image and a cinematic prompt. Describe the scene (camera type, movement, lighting, action) and it renders a full video sequence with film grain and Dolby Vision quality. No camera, crew, or CGI artists needed.</div>
+        <div class="tutorial-block"><div class="tutorial-label">EXAMPLE PROMPT STRUCTURE</div>
+          <ul class="tutorial-steps">
+            <li>Upload a clear front-facing headshot with neutral background</li>
+            <li>Write your prompt: "ALEXA 65mm film, rain-soaked NYC alley, slow-motion 360° spin kick, dramatic neon lighting, film grain, cinematic color grade"</li>
+            <li>Specify the action clearly: "subject throws a punch at the camera, camera pulls back dramatically"</li>
+            <li>Add technical specs: "24fps, shallow depth of field, anamorphic lens flare"</li>
+            <li>Generate multiple variations and pick the best one</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://lovart.ai" target="_blank" rel="noopener">Open Lovart AI</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Midjourney</div>
+          <div class="tool-desc">The gold standard for AI image generation — consistently produces the most aesthetically refined results</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Midjourney produces the highest-quality, most aesthetically consistent AI images of any model. V6.1 and the latest versions handle photorealism, illustration, and fine art equally well. Character reference (--cref) maintains a specific character across multiple images. Style reference (--sref) applies a visual style from any image.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to midjourney.com — subscription required (~$10/mo basic)</li>
+            <li>Use the web interface or Discord bot: /imagine [your prompt]</li>
+            <li>Add --ar 16:9 for widescreen, --ar 9:16 for vertical, --ar 1:1 for square</li>
+            <li>Use --cref [URL] to maintain a character's appearance across multiple generations</li>
+            <li>Add --style raw for more photorealistic results, remove the default Midjourney aesthetic</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://midjourney.com" target="_blank" rel="noopener">Open Midjourney</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Suno — AI Music Generation</div>
+          <div class="tool-desc">Generate complete songs with vocals, instruments, and lyrics from a single text description</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Suno generates studio-quality full songs from a text prompt. Describe the genre, mood, instruments, and theme — it produces vocals, melody, and arrangement. The free tier gives 50 credits/day. Songs can be extended, regenerated with variations, and downloaded. Best for songs with vocals; Udio is better for pure instrumentals.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to suno.com and sign in (free with Google account)</li>
+            <li>Click Create and describe your song: "upbeat hip-hop track about grinding in college, melodic hook, 808 bass, confident male vocalist"</li>
+            <li>Enable "Custom Mode" to write your own lyrics</li>
+            <li>Use "Extend" on any track to add a bridge, outro, or chorus</li>
+            <li>Download as MP3 — free tier songs allow personal use</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://suno.com" target="_blank" rel="noopener">Open Suno</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">ElevenLabs — Voice Cloning</div>
+          <div class="tool-desc">Clone any voice from a 3-minute audio sample and generate unlimited speech in that voice</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">ElevenLabs is the most realistic AI voice synthesis platform. Clone any voice from a clean audio sample. Generate unlimited narration, dialogue, or voiceover in that cloned voice. Used for YouTube narration, podcast production, audiobooks, and video game character voices. Also has pre-made voices that are indistinguishable from humans.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to elevenlabs.io and sign in (free tier includes 10K characters/month)</li>
+            <li>For voice cloning: go to Voices → Add a new voice → Instant Voice Clone</li>
+            <li>Upload 3+ minutes of clear audio with minimal background noise</li>
+            <li>Use the Text to Speech tool to generate speech in your cloned voice</li>
+            <li>Adjust stability (more stable = more consistent) and similarity (higher = more like original)</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://elevenlabs.io" target="_blank" rel="noopener">Open ElevenLabs</a>
+        <div class="tool-note">⚠ Never clone someone's voice without their consent. Never use for impersonation or fraud.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">Runway ML — AI Video Generation</div>
+          <div class="tool-desc">Industry-standard AI video platform for text-to-video, image animation, and video editing</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Runway is used by actual film studios and advertising agencies. Gen-3 Alpha creates cinematic videos from text or image input. The Motion Brush lets you selectively animate parts of a still image. Inpainting removes or replaces objects in video. Background removal works on video in real time. This is where professional AI video production happens.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to runwayml.com — free trial with limited credits</li>
+            <li>Choose Gen-3 Alpha and upload an image or write a text prompt</li>
+            <li>Describe motion: "slow push-in on the subject, camera drifting slightly right, soft bokeh"</li>
+            <li>Use Motion Brush: paint over parts of the image to animate them independently</li>
+            <li>Use the free tier for experiments; paid plan gives HD exports and more credits</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://runwayml.com" target="_blank" rel="noopener">Open Runway ML</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">CapCut — Free Pro Video Editor</div>
+          <div class="tool-desc">Auto-captions, AI effects, background removal, trending templates — completely free and surprisingly powerful</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">CapCut does in one free app what used to require a $300 Adobe subscription. Auto-captions with automatic highlighting, AI background removal on video (not just photos), one-click trending templates, speed curves, voice enhancement, and noise removal. Used by millions of creators for TikTok and Reels content.</div>
+        <div class="tutorial-block"><div class="tutorial-label">BEST FEATURES</div>
+          <ul class="tutorial-steps">
+            <li>Auto Captions: upload any video → Captions → Auto Captions → generates perfectly timed subtitles</li>
+            <li>Background Removal on video: no green screen required — works in real time</li>
+            <li>Templates tab: hundreds of viral templates — drop in your clips and they auto-edit to the template</li>
+            <li>Voice Enhancement: reduces background noise and enhances speech clarity in one click</li>
+            <li>Speed Ramp: create smooth slow-motion effects synced to beats</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://capcut.com" target="_blank" rel="noopener">Open CapCut</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">Photopea — Full Photoshop in Browser</div>
+          <div class="tool-desc">Entire Photoshop feature set, free, in your browser, with full .PSD file support</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Photopea is a fully-featured photo editor that runs in your browser with zero installation. Opens and saves .PSD files, supports all layer types, blend modes, filters, and adjustment layers. The learning curve if you already know Photoshop is zero — the interface is nearly identical. Completely free with ads.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to photopea.com — no download, no account, no payment</li>
+            <li>Open any image file: File → Open, or drag-and-drop directly onto the canvas</li>
+            <li>All standard Photoshop shortcuts work: Cmd/Ctrl+J to duplicate, Cmd+T to transform</li>
+            <li>Save as PSD to preserve layers, or Export As for JPG/PNG/WebP</li>
+            <li>Use Script tab to run simple automation on batch files</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://photopea.com" target="_blank" rel="noopener">Open Photopea</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="creative free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">08</span>
+          <div class="tool-info"><div class="tool-name">Animated Custom Cursors</div>
+          <div class="tool-desc">Free animated cursors for every fandom — anime, movies, gaming, memes. No login or payment.</div>
+          <div class="tool-tags"><span class="tag tag-creative">Creative</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Cursor.cc and RealWorld Cursor Editor have massive libraries of custom animated cursors covering anime (Naruto, One Piece, Demon Slayer), movies, games, and memes. Preview directly on the website before downloading. No account required. Downloads are permanent — no subscription.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO INSTALL</div>
+          <ul class="tutorial-steps">
+            <li>Go to cursor.cc and browse or search for any theme</li>
+            <li>Click any cursor to preview it on the page in real time</li>
+            <li>Download the .cur or .ani file</li>
+            <li>Windows: Control Panel → Mouse → Pointers → Browse → select your .cur file</li>
+            <li>Mac: use the "Cursor Pro" app to apply custom cursor files system-wide</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://cursor.cc" target="_blank" rel="noopener">Browse Cursors</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 7: FREE DATABASES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-freedb" data-cat="free">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[DB]</span>
+      <span class="cat-name">Free Databases &amp; Hidden Sites</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">8 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Anna's Archive</div>
+          <div class="tool-desc">The largest shadow library — millions of books, papers, and magazines, free and searchable</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Anna's Archive aggregates content from Z-Library, Library Genesis, Sci-Hub, and many other sources into one search interface. Find virtually any book, textbook, academic paper, or magazine ever published. The site operates in a legal gray area depending on jurisdiction — use responsibly.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to annas-archive.org and search by title, author, or ISBN</li>
+            <li>Filter by format: PDF, EPUB, AZW3 (Kindle), MOBI</li>
+            <li>Use EPUB format for best reading experience on most e-readers</li>
+            <li>For Kindle: use AZW3 or send EPUB via Send to Kindle on Amazon's website</li>
+            <li>If the main domain is down, search "anna's archive mirror" for current working URLs</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://annas-archive.org" target="_blank" rel="noopener">Open Anna's Archive</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Wolfram Alpha</div>
+          <div class="tool-desc">Computational knowledge engine — better than Google for anything involving numbers or science</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Wolfram Alpha doesn't return links — it computes answers. Solve calculus problems with step-by-step work shown, convert any unit, get molecular structure data, find historical weather, analyze nutritional info, solve linear algebra, and look up astronomical data. Used by engineers, scientists, and students worldwide.</div>
+        <div class="tutorial-block"><div class="tutorial-label">WHAT TO TRY</div>
+          <ul class="tutorial-steps">
+            <li>Math: "integrate x^2 * sin(x) dx" → shows the full step-by-step solution</li>
+            <li>Science: "molecular weight of caffeine" → full chemical data</li>
+            <li>Weather: "weather in Salt Lake City on March 15 2020" → historical data</li>
+            <li>Compare: "compare nutrition facts: pizza vs burger" → full breakdown</li>
+            <li>Astronomy: "when does the ISS pass over Salt Lake City" → real-time pass times</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://wolframalpha.com" target="_blank" rel="noopener">Open Wolfram Alpha</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Internet Archive</div>
+          <div class="tool-desc">850+ billion archived web pages, millions of books, music, and software — all free forever</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">The Internet Archive is a non-profit library of the internet. Beyond the Wayback Machine, it hosts millions of free e-books, out-of-print music albums, old software (including DOS games, early Mac apps), public domain films, and TV news broadcasts. It's the closest thing to an infinite free library that exists.</div>
+        <div class="tutorial-block"><div class="tutorial-label">WHAT'S ON THERE</div>
+          <ul class="tutorial-steps">
+            <li>Books: archive.org/details/texts — millions of public domain and open-access books</li>
+            <li>Software: archive.org/details/software — DOS games, old Mac apps, abandonware</li>
+            <li>Music: archive.org/details/audio — hundreds of thousands of free music recordings</li>
+            <li>Movies: archive.org/details/movies — public domain films and documentaries</li>
+            <li>TV News: archive.org/details/tv — recorded broadcasts going back to 2000</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://archive.org" target="_blank" rel="noopener">Open Internet Archive</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Radio Garden</div>
+          <div class="tool-desc">Click any city on a rotating globe and instantly listen to that city's live radio stations</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Radio Garden renders a 3D globe covered in green dots — each dot is a live radio station. Click any dot and you're immediately listening to that city's broadcast. Every city on earth with a broadcasting station is on here. Genuinely one of the most beautiful and useful things on the internet.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to radio.garden — no account, no download, instant</li>
+            <li>Rotate the globe to any region and click any green dot</li>
+            <li>Use the search bar to find a specific city or station by name</li>
+            <li>Use it for language immersion — listen to radio in the language you're learning</li>
+            <li>Save favorite stations by clicking the heart icon</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://radio.garden" target="_blank" rel="noopener">Open Radio Garden</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">Every Noise at Once</div>
+          <div class="tool-desc">A scatter plot of every music genre ever defined — click any genre to hear it immediately</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Every Noise at Once maps 6,000+ music genres onto a scatter plot based on sonic characteristics — organic to mechanical on the X axis, atmospheric to spiky on the Y axis. Click any genre and a sample plays immediately. Click the double-arrow to browse actual tracks. Built by a Spotify engineer. One of the most fascinating pages on the internet.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO EXPLORE</div>
+          <ul class="tutorial-steps">
+            <li>Go to everynoise.com — the full scatter plot loads immediately</li>
+            <li>Click any genre name to hear a representative sample</li>
+            <li>Click the &gt;&gt; to the left of the genre name to open a full playlist</li>
+            <li>Use Ctrl+F to search for any genre name</li>
+            <li>Explore regional subgenres — there are genres here most people have never heard of</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://everynoise.com" target="_blank" rel="noopener">Open Every Noise</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Sci-Hub</div>
+          <div class="tool-desc">Access virtually every academic paper ever published for free — bypasses all paywalls</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Academic publishers charge $30-$50 per paper for research that was often publicly funded. Sci-Hub bypasses these paywalls entirely. Paste a DOI, paper title, or URL and download the full PDF instantly. Operates in a legal gray area — laws vary significantly by country. Most widely used by researchers in developing countries.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Find the DOI of any paper (usually listed on the abstract page as "DOI: 10.xxxx/...")</li>
+            <li>Go to sci-hub.se and paste the DOI or paper URL</li>
+            <li>The PDF downloads immediately — no account required</li>
+            <li>If the main domain is blocked, search "sci-hub working mirror 2025"</li>
+            <li>Unpaywall browser extension is a legal alternative — finds free legal versions of papers</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://sci-hub.se" target="_blank" rel="noopener">Open Sci-Hub</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">Archive.ph — Paywall Bypass</div>
+          <div class="tool-desc">Create instant snapshots of any paywalled article and read the full text for free</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Archive.ph (also archive.today) creates a permanent snapshot of any web page at the moment you submit it. When used on paywalled articles from NYT, WSJ, Bloomberg, or The Atlantic, it captures the full text before the paywall loads. The snapshot persists forever and can be shared with anyone.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Copy the URL of any paywalled article</li>
+            <li>Go to archive.ph and paste the URL — click "save"</li>
+            <li>Wait 10-30 seconds — it loads the full page and archives it</li>
+            <li>Share the archive.ph URL with anyone — they see the full content</li>
+            <li>For already-archived articles: paste the URL and existing snapshots load instantly</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://archive.ph" target="_blank" rel="noopener">Open Archive.ph</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">08</span>
+          <div class="tool-info"><div class="tool-name">GeoGuessr</div>
+          <div class="tool-desc">Dropped anywhere on Earth in Street View — guess where you are using only visual clues</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">GeoGuessr drops you into a random Google Street View location and gives you 3 minutes to figure out where on Earth you are. You learn to read vegetation, architecture, road signs, car types, and infrastructure to narrow down country and region. Deeply addictive. Teaches real world geography faster than any classroom.</div>
+        <div class="tutorial-block"><div class="tutorial-label">PRO TIPS</div>
+          <ul class="tutorial-steps">
+            <li>Look at road paint and lane markings — every country has distinct styles</li>
+            <li>Check which side of the road cars drive on — narrows it to ~50 countries immediately</li>
+            <li>Power lines, utility poles, and phone infrastructure are country-specific</li>
+            <li>License plate colors and shapes are distinct per region</li>
+            <li>If you see a Google car shadow: its shape differs by region — older cars in some countries</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://geoguessr.com" target="_blank" rel="noopener">Play GeoGuessr</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 8: DEV TOOLS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-dev" data-cat="dev">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[&lt;/&gt;]</span>
+      <span class="cat-name">Dev &amp; Code Tools</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">7 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="dev free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Chrome DevTools</div>
+          <div class="tool-desc">Hidden power tool built into every browser — see every API call, run JS on any site, inspect all code</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Every Chromium-based browser has a full developer suite built in. The Network tab shows every API call a website makes — including what data it sends to its own servers. The Console lets you run JavaScript on any page. The Sources tab shows you the actual frontend code of any website. Press F12 anywhere to open it.</div>
+        <div class="tutorial-block"><div class="tutorial-label">KEY TABS TO KNOW</div>
+          <ul class="tutorial-steps">
+            <li>Network tab: see every request the page makes — filter by XHR/Fetch to find API calls</li>
+            <li>Console tab: type any JavaScript and it executes on the current page context</li>
+            <li>Storage tab: view and edit cookies, localStorage, and sessionStorage for any site</li>
+            <li>Application tab: see service workers, cached assets, and installed PWA data</li>
+            <li>Lighthouse tab: run a performance, accessibility, and SEO audit on any page</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://developer.chrome.com/docs/devtools" target="_blank" rel="noopener">DevTools Docs</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="dev free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Regex101</div>
+          <div class="tool-desc">Build, test, and debug regular expressions in real time with plain-English explanations for every part</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Regular expressions are the most powerful text manipulation tool most developers never fully learn. Regex101 lets you write a pattern, test it against sample text, and see real-time explanations for exactly what each part does. It also shows you all matches highlighted and explains capture groups visually.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to regex101.com — no account needed</li>
+            <li>Select your language (Python, JavaScript, PHP, Go, etc.) in the top left</li>
+            <li>Type your regex pattern in the Expression field</li>
+            <li>Paste test strings in the Test String field — matches highlight in real time</li>
+            <li>Read the right panel — it explains every character of your regex in plain English</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://regex101.com" target="_blank" rel="noopener">Open Regex101</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="dev free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Hoppscotch — API Testing</div>
+          <div class="tool-desc">Test any API in your browser for free — the open-source Postman alternative</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Hoppscotch lets you send HTTP requests to any API from your browser without writing code. Set headers, authentication, request body, and parameters. See the full response with status codes, timing, and formatted JSON. Essential for understanding how apps communicate, testing webhooks, and exploring APIs.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to hoppscotch.io — runs entirely in the browser</li>
+            <li>Set method (GET/POST/PUT/DELETE) and paste any API URL</li>
+            <li>Add headers: Content-Type: application/json, Authorization: Bearer [token]</li>
+            <li>Add a JSON body for POST requests using the Body tab</li>
+            <li>Click Send and inspect the response — use the Collections feature to save requests</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://hoppscotch.io" target="_blank" rel="noopener">Open Hoppscotch</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="dev free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Vercel / Netlify — Free App Hosting</div>
+          <div class="tool-desc">Deploy any web app for free in under 60 seconds — push code, get a live public URL instantly</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Vercel and Netlify both offer free hosting for web applications with automatic deployments on every git push. Connect a GitHub repo, define your build command, and your app is live on a public HTTPS URL in seconds. Free tier handles serious traffic volumes. This is where most AI-built side projects get deployed.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO DEPLOY</div>
+          <ul class="tutorial-steps">
+            <li>Push your project to a GitHub repository</li>
+            <li>Go to vercel.com, sign in with GitHub, and click "Add New Project"</li>
+            <li>Select your repo — Vercel auto-detects the framework and configures the build</li>
+            <li>Click Deploy — your app is live in under 60 seconds at a *.vercel.app URL</li>
+            <li>Connect a custom domain: your domain registrar → point DNS to Vercel's servers</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://vercel.com" target="_blank" rel="noopener">Open Vercel</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="dev free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">ngrok — Expose Localhost to Internet</div>
+          <div class="tool-desc">Share anything running on your computer via a public URL with one command</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">ngrok creates a public URL that tunnels directly to your localhost server. Run something on your laptop and share it with anyone in the world instantly. Used for testing webhooks from Stripe or GitHub, demoing work in progress, sharing a local dev environment, or testing APIs that need a public callback URL.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to ngrok.com and create a free account</li>
+            <li>Download and install the ngrok agent</li>
+            <li>Authenticate: ngrok config add-authtoken [your-token]</li>
+            <li>Start a tunnel: ngrok http 3000 (replace 3000 with your local port)</li>
+            <li>Copy the https://xxxxx.ngrok-free.app URL — anyone can now access your local server</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://ngrok.com" target="_blank" rel="noopener">Get ngrok</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="dev free ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Playwright / Puppeteer</div>
+          <div class="tool-desc">Browser automation libraries — control Chrome with code to scrape, test, or automate anything</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-ai">AI</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Playwright and Puppeteer let you control a real Chrome browser programmatically. Click buttons, fill forms, take screenshots, scrape data from any website, and automate workflows that normally require a human. Used extensively in AI agent pipelines to interact with websites that don't have APIs.</div>
+        <div class="tutorial-block"><div class="tutorial-label">QUICK START (PLAYWRIGHT)</div>
+          <ul class="tutorial-steps">
+            <li>Install: npm init playwright@latest</li>
+            <li>Basic script: const browser = await chromium.launch(); const page = await browser.newPage();</li>
+            <li>Navigate: await page.goto('https://example.com');</li>
+            <li>Click: await page.click('button#submit');</li>
+            <li>Screenshot: await page.screenshot({ path: 'screenshot.png' }); await browser.close();</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://playwright.dev" target="_blank" rel="noopener">Playwright Docs</a>
+        <div class="tool-note">⚠ Only scrape sites you have permission to access. Check robots.txt and ToS before scraping.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="dev free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">07</span>
+          <div class="tool-info"><div class="tool-name">GitHub — The Most Important Website for Developers</div>
+          <div class="tool-desc">Every tool on this list is either on GitHub or built with things that are on GitHub</div>
+          <div class="tool-tags"><span class="tag tag-dev">Dev</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">GitHub hosts nearly all open-source software in the world. Every tool, library, plugin, and project in this entire guide is either hosted on GitHub or depends on something that is. Knowing how to navigate GitHub — reading issues, forking repos, reading READMEs, finding releases — is a fundamental internet skill in 2025.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO NAVIGATE GITHUB</div>
+          <ul class="tutorial-steps">
+            <li>Stars = popularity. A repo with 10K+ stars is widely trusted</li>
+            <li>Check the last commit date — abandoned repos (1+ year old) are risky to use</li>
+            <li>Read the README — 95% of usage questions are answered there</li>
+            <li>Releases tab: always download from official releases, not random branches</li>
+            <li>Issues tab: search for your specific error message before opening a new issue</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://github.com" target="_blank" rel="noopener">Open GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 9: PRODUCTIVITY -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-productivity" data-cat="free">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[PR]</span>
+      <span class="cat-name">Productivity &amp; Browser Tricks</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">6 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="free privacy">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Temp-Mail — Disposable Email</div>
+          <div class="tool-desc">Burner email addresses that self-destruct — for signups you don't trust</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Temp-mail.org, Guerrilla Mail, and 10 Minute Mail generate temporary email addresses with working inboxes. Use them for website signups, free trials, downloading gated content, and anything where you don't want your real email address linked to an account. Emails arrive in real time.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to temp-mail.org — a random address is auto-generated for you</li>
+            <li>Copy the address and use it anywhere that requires email verification</li>
+            <li>Wait on the temp-mail page — emails arrive in the inbox in real time</li>
+            <li>Click any confirmation link from the inbox — works just like a real email</li>
+            <li>For longer-lasting addresses: guerrillamail.com lets you set a custom username</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://temp-mail.org" target="_blank" rel="noopener">Get Temp Mail</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">URL Tricks & Hidden Parameters</div>
+          <div class="tool-desc">Most major websites have undocumented URL parameters that unlock hidden functionality</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Hidden URL parameters let you control website behavior in ways the UI never exposes. Skip to any timestamp in YouTube. Get 100 Google results per page instead of 10. Force direct download links instead of preview pages. These are features built into the sites that most users never discover.</div>
+        <div class="tutorial-block"><div class="tutorial-label">MOST USEFUL TRICKS</div>
+          <ul class="tutorial-steps">
+            <li>YouTube: add &t=90s to any URL to start at 90 seconds into the video</li>
+            <li>Google: add &num=100 to any search URL to get 100 results per page</li>
+            <li>Google Images: add &tbs=isz:l to filter to large images only</li>
+            <li>Reddit: replace reddit.com with old.reddit.com in any URL for the classic layout</li>
+            <li>Google Drive: change /view to /export?format=pdf to force PDF download</li>
+          </ul>
+        </div>
+        <div class="tool-note">These are publicly accessible features built into the platforms themselves.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Make (formerly Integromat) — No-Code Automation</div>
+          <div class="tool-desc">Connect any two apps and automate workflows without writing a single line of code</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Make (and Zapier) connects 2,000+ apps into automated workflows called "scenarios." New email in Gmail → parse it with AI → create a task in Notion → send a Slack notification. New Stripe payment → update Google Sheet → send welcome email → add to Mailchimp. The free tier handles surprisingly complex workflows.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO START</div>
+          <ul class="tutorial-steps">
+            <li>Go to make.com and create a free account</li>
+            <li>Click "Create a new scenario" and add your trigger app (what starts the flow)</li>
+            <li>Add your action apps (what happens when the trigger fires)</li>
+            <li>Map data fields between apps — drag output fields to input fields</li>
+            <li>Turn on the scenario — it runs automatically every time the trigger fires</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://make.com" target="_blank" rel="noopener">Open Make</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Loom — Record & Share Anything</div>
+          <div class="tool-desc">Record screen + face + audio simultaneously and share with a link in seconds</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Loom records your screen, webcam, and microphone simultaneously and uploads to a shareable link the moment you stop recording. No file export, no compression wait. The viewer can comment on specific timestamps. AI-generated transcripts and summaries are created automatically. Replaces entire meetings and long email threads.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Go to loom.com and install the desktop app or Chrome extension</li>
+            <li>Click record, choose screen+cam or screen only</li>
+            <li>Record your explanation — stop when done</li>
+            <li>The link is automatically copied to your clipboard the moment recording stops</li>
+            <li>Paste the link anywhere — viewers don't need a Loom account to watch</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://loom.com" target="_blank" rel="noopener">Get Loom</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">Notion AI</div>
+          <div class="tool-desc">AI built into your workspace that reads everything you've written and generates content from it</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Notion AI is integrated directly into your notes and docs. It can summarize any page, improve writing, translate content, and generate new content based on everything in your workspace. Ask it questions about your own notes. Use it as an AI that already knows the context of your projects.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>In any Notion page, press space bar to open the AI menu</li>
+            <li>"Summarize this page" → instant one-paragraph summary</li>
+            <li>"Improve writing" → rewrites selected text for clarity and flow</li>
+            <li>"Ask AI" → ask any question about your workspace content</li>
+            <li>Use as a second brain: dump all notes into Notion, then ask AI to synthesize and connect ideas</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://notion.so" target="_blank" rel="noopener">Open Notion</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">06</span>
+          <div class="tool-info"><div class="tool-name">Telegram Bots & Channels</div>
+          <div class="tool-desc">Telegram's bot API is the most powerful free automation backbone on the internet</div>
+          <div class="tool-tags"><span class="tag tag-free">Free</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Telegram's bot API is free with no rate limits for normal use. It's the backbone that connects AI agents to your phone — the Polymarket bots, stock screeners, lead gen agents, and monitoring tools in this guide all use Telegram to notify and receive commands. Setting up a basic bot takes 5 minutes.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO CREATE A BOT</div>
+          <ul class="tutorial-steps">
+            <li>Open Telegram and search for @BotFather</li>
+            <li>Send /newbot and follow the prompts to name your bot</li>
+            <li>Copy the API token BotFather gives you</li>
+            <li>Use the token in any AI agent or script: send messages to your bot from any code</li>
+            <li>Find your Chat ID: message your bot once, then call api.telegram.org/bot[TOKEN]/getUpdates</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://core.telegram.org/bots" target="_blank" rel="noopener">Telegram Bot Docs</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 10: INTERNET LAYERS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-layers" data-cat="privacy">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[/\/]</span>
+      <span class="cat-name">Internet Layers &amp; Anonymity</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">5 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">Surface Web vs Deep Web vs Dark Web</div>
+          <div class="tool-desc">Understanding the actual layers of the internet — most of what you think you know is wrong</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">The surface web is what Google indexes — roughly 4-5% of the internet. The deep web is everything behind a login or not indexed (your email, bank, private databases, subscription content) — completely normal and legal. The dark web is specifically .onion sites on the Tor network. Not all dark web is illegal — it includes news sites, privacy tools, and whistleblower platforms.</div>
+        <div class="tutorial-block"><div class="tutorial-label">THE BREAKDOWN</div>
+          <ul class="tutorial-steps">
+            <li>Surface web: Google-indexed public websites — the tiny visible tip</li>
+            <li>Deep web: Your Gmail, bank, Netflix, private databases — totally normal, you use it daily</li>
+            <li>Dark web (.onion): Requires Tor browser. Includes both legal privacy tools and illegal marketplaces</li>
+            <li>Legal dark web: ProPublica, BBC News, The New York Times, Facebook — all have .onion mirrors</li>
+            <li>The FBI and intelligence agencies monitor dark web markets extensively — illegal activity there is not "safe"</li>
+          </ul>
+        </div>
+        <div class="tool-note">⚠ Accessing illegal content or markets is a serious crime regardless of the tools used.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Tor Browser</div>
+          <div class="tool-desc">Routes your traffic through 3+ encrypted global relays — nearly impossible to trace your real IP</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Tor routes your connection through at least 3 volunteer-run servers (nodes) around the world, with end-to-end encryption at each hop. The exit node sees your traffic but not your IP. The entry node sees your IP but not your traffic. No single node knows both who you are and what you're doing. Used by journalists, activists, and privacy advocates worldwide. Free.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Download Tor Browser from torproject.org — the only official source</li>
+            <li>Install and open — it connects automatically to the Tor network</li>
+            <li>Don't log into personal accounts — doing so defeats the anonymity</li>
+            <li>Tor is slower than normal browsing due to multi-hop routing — this is normal</li>
+            <li>For .onion sites: the address will be a string of random characters ending in .onion</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://torproject.org" target="_blank" rel="noopener">Get Tor Browser</a>
+        <div class="tool-note">⚠ Tor is a legitimate privacy tool used by millions worldwide. Using it is legal in most countries. Illegal activities remain illegal regardless of the tool used.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">SecureDrop — Anonymous Whistleblowing</div>
+          <div class="tool-desc">How journalists at major publications receive sensitive documents from sources with total anonymity</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-osint">OSINT</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">SecureDrop is an open-source whistleblower submission system used by The New York Times, Washington Post, The Guardian, Reuters, and 80+ other news organizations. Submissions go through Tor, files are stripped of metadata, and sources remain completely anonymous. This is how Edward Snowden-type leaks are conducted safely.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW IT WORKS</div>
+          <ul class="tutorial-steps">
+            <li>Each news organization runs its own SecureDrop server on an .onion address</li>
+            <li>You connect via Tor Browser and upload documents — no account required</li>
+            <li>You receive a unique code phrase to check back for journalist responses</li>
+            <li>All submitted files are automatically stripped of metadata (EXIF, document properties)</li>
+            <li>Find your target organization's SecureDrop URL at securedrop.org/directory</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://securedrop.org" target="_blank" rel="noopener">SecureDrop Directory</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">VPN Selection Guide</div>
+          <div class="tool-desc">What actually matters when choosing a VPN — what most reviews won't tell you</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Most VPN reviews are written by affiliates earning 40%+ commissions on sales. The metrics that actually matter: independently audited no-logs policy (not self-claimed), jurisdiction outside 5/9/14 Eyes intelligence agreements, proven track record of not handing over user data when subpoenaed, and kill switch that actually works.</div>
+        <div class="tutorial-block"><div class="tutorial-label">RANKED BY PRIVACY</div>
+          <ul class="tutorial-steps">
+            <li>Mullvad (mullvad.net): accepts cash/Monero, no account required, audited no-logs, Sweden</li>
+            <li>ProtonVPN (protonvpn.com): Swiss jurisdiction, open-source, audited, free tier available</li>
+            <li>IVPN (ivpn.net): privacy-focused, audited, accepts crypto, Gibraltar</li>
+            <li>ExpressVPN / NordVPN: faster and easier but have had ownership and transparency concerns</li>
+            <li>Never use: free VPNs (they sell your data), VPNs with no audit history</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://mullvad.net" target="_blank" rel="noopener">Mullvad VPN</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="privacy free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">Signal — Encrypted Messaging</div>
+          <div class="tool-desc">The only messaging app trusted by journalists, security researchers, and intelligence professionals worldwide</div>
+          <div class="tool-tags"><span class="tag tag-privacy">Privacy</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Signal uses end-to-end encryption where only you and your recipient can read messages — Signal's servers cannot. Messages are encrypted in transit and at rest. Calls are encrypted. The Signal Protocol is open-source and has been mathematically audited. Even if Signal is subpoenaed, they have nothing to hand over. WhatsApp uses Signal Protocol but is owned by Meta.</div>
+        <div class="tutorial-block"><div class="tutorial-label">PRIVACY SETTINGS TO ENABLE</div>
+          <ul class="tutorial-steps">
+            <li>Enable disappearing messages: tap any conversation → timer icon → set to 1 week</li>
+            <li>Enable Screen Lock: Settings → Privacy → Screen Lock</li>
+            <li>Enable Screen Security: Settings → Privacy → Screen Security (prevents screenshots)</li>
+            <li>Disable link previews: Settings → Chats → Generate Link Previews → off</li>
+            <li>Note contacts' safety numbers to verify you're talking to who you think you are</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://signal.org" target="_blank" rel="noopener">Get Signal</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 11: AUTOMATION & INCOME -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-automation" data-cat="money">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[$$]</span>
+      <span class="cat-name">Automation &amp; Online Income</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">5 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="money ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">AI Local Business Agency</div>
+          <div class="tool-desc">One AI agent finds leads, builds websites, and cold outreaches — fully autonomous business model</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">The workflow: Claude or Emergent agent scours Google Maps and local directories for businesses with no website (dentists, plumbers, HVAC companies). Exports to CSV. Auto-generates a personalized website for each one with their real info pre-filled. Sends a cold email with the preview link. Closes clients at $500-$2,000 per site. All automated.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO BUILD THIS</div>
+          <ul class="tutorial-steps">
+            <li>Use Claude Code or Emergent to write a scraper for Google Maps businesses in your target niche</li>
+            <li>Filter for businesses with no website (Google Maps shows "No website" in the listing)</li>
+            <li>Use AI to generate a personalized website for each lead using their name, address, services, and photos</li>
+            <li>Use an email service (Resend, Mailgun) to send a personalized cold email with the preview link</li>
+            <li>Follow all CAN-SPAM laws: include unsubscribe option, real business address, accurate subject lines</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://emergent.sh" target="_blank" rel="noopener">Build With Emergent</a>
+        <div class="tool-note">⚠ Follow all email laws in your jurisdiction. Only contact businesses you'd genuinely want to help.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money ai creative">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Faceless YouTube Automation</div>
+          <div class="tool-desc">AI writes, narrates, edits, and uploads — channels earning thousands/month with no camera</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-ai">AI</span><span class="tag tag-creative">Creative</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Entire YouTube channels operate without any human ever appearing on camera. AI writes scripts, ElevenLabs narrates them in a cloned voice, stock footage or AI-generated video fills the visual, CapCut or Premiere edits it together. Channels on history, finance, true crime, and science earn $2,000-$20,000/month on autopilot.</div>
+        <div class="tutorial-block"><div class="tutorial-label">THE FULL STACK</div>
+          <ul class="tutorial-steps">
+            <li>Script: Claude or ChatGPT — "Write an 8-minute YouTube script about [topic] for a general audience"</li>
+            <li>Voiceover: ElevenLabs — clone a voice or use a premium preset, generate the full narration</li>
+            <li>Video: Pexels/Pixabay for free stock, Runway for AI video, CapCut for editing and captions</li>
+            <li>Thumbnail: Midjourney for image + Photopea for text overlay</li>
+            <li>Upload: TubeBuddy or vidIQ for keyword-optimized titles, descriptions, and tags</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://invideo.io" target="_blank" rel="noopener">InVideo AI</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">AI Focus Group Applications</div>
+          <div class="tool-desc">AI applies to every paid research study on the internet while you sleep — $50-$300/hr opportunities</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Platforms like Respondent.io, User Interviews, and Prolific pay $50-$300/hour for qualifying research participants. The bottleneck is finding and applying to studies that match your profile. AI agents can monitor these platforms, apply to qualifying studies automatically, and notify you only when you're selected and need to actually show up.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO SET UP</div>
+          <ul class="tutorial-steps">
+            <li>Create profiles on respondent.io, userinterviews.com, and prolific.com</li>
+            <li>Complete all screener questions to maximize study matches</li>
+            <li>Use a Playwright-based agent to monitor new study listings and auto-apply to matching ones</li>
+            <li>Set Telegram alerts for when you're accepted and need to respond within a deadline</li>
+            <li>Focus on studies matching your professional background — those pay the most</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://respondent.io" target="_blank" rel="noopener">Respondent.io</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money ai dev">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Build & Sell Micro-SaaS With AI</div>
+          <div class="tool-desc">Build niche tools in hours with AI — sell them for recurring subscription revenue</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-ai">AI</span><span class="tag tag-dev">Dev</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Micro-SaaS: a small, focused software tool that solves one specific problem and charges a monthly fee. AI makes building these faster than ever. Identify a niche problem, describe the solution to Replit or Claude Code, add Stripe with one line, deploy to Vercel. $29/month × 100 users = $2,900 MRR with zero employees.</div>
+        <div class="tutorial-block"><div class="tutorial-label">THE PROCESS</div>
+          <ul class="tutorial-steps">
+            <li>Find the idea: browse Reddit for recurring complaints ("I wish there was a tool that...")</li>
+            <li>Validate: post in the subreddit and ask if people would pay $X/month for this</li>
+            <li>Build: describe the full product to Replit AI — it builds and deploys it</li>
+            <li>Add payments: Stripe checkout with one Replit prompt ("add Stripe $19/month subscription")</li>
+            <li>Distribute: post a launch on ProductHunt, relevant subreddits, and Twitter/X</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://stripe.com" target="_blank" rel="noopener">Stripe Payments</a>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="money ai">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">05</span>
+          <div class="tool-info"><div class="tool-name">Print on Demand (AI-Generated Designs)</div>
+          <div class="tool-desc">AI generates the designs, Printful prints and ships them, you collect the profit — zero inventory</div>
+          <div class="tool-tags"><span class="tag tag-money">Money</span><span class="tag tag-ai">AI</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Midjourney generates t-shirt designs, Printful manufactures and ships them when someone orders, and your Etsy or Shopify store handles the storefront. Zero upfront cost, zero inventory risk. When a customer orders, Printful gets notified automatically, prints the item, and ships directly to the customer. You pocket the margin.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO START</div>
+          <ul class="tutorial-steps">
+            <li>Research trending niches on Etsy (search "trending" or check Erank.com for data)</li>
+            <li>Generate 20-30 designs in Midjourney for your niche: use --ar 1:1 for square designs</li>
+            <li>Remove backgrounds in Photopea (Magic Wand or Remove Background tool)</li>
+            <li>Create Printful account, connect to Etsy, upload designs to products</li>
+            <li>List on Etsy with keyword-optimized titles — start with 50-100 listings for traction</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://printful.com" target="_blank" rel="noopener">Open Printful</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAT 12: NETWORK & WIFI -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="category cat-network" data-cat="security">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-icon">[~~]</span>
+      <span class="cat-name">Network &amp; WiFi (Educational)</span>
+    </div>
+    <div class="cat-right">
+      <span class="cat-count">4 entries</span>
+      <span class="cat-toggle">▼</span>
+    </div>
+  </div>
+  <div class="cat-body">
+
+    <div class="tool-item" data-tags="security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">01</span>
+          <div class="tool-info"><div class="tool-name">WiFi Map — Crowdsourced Public Passwords</div>
+          <div class="tool-desc">100M+ crowdsourced WiFi passwords for public hotspots worldwide — hotels, airports, cafes</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">WiFi Map is an app with a crowdsourced database of over 100 million user-submitted WiFi passwords for public networks. These are passwords voluntarily shared by customers and visitors of public locations — hotels, coffee shops, airports. Not for private networks. Available on iOS and Android.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO USE</div>
+          <ul class="tutorial-steps">
+            <li>Download WiFi Map from the App Store or Google Play</li>
+            <li>Allow location access — it shows nearby public networks with saved passwords</li>
+            <li>Tap any network to see the shared password</li>
+            <li>Contribute back: after connecting, tap "+" to add the password to help others</li>
+            <li>Use only on public or shared networks — never on private networks without permission</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://wifimap.io" target="_blank" rel="noopener">WiFi Map</a>
+        <div class="tool-note">⚠ Only use for public/shared networks. Accessing private networks without authorization is illegal.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security free">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">02</span>
+          <div class="tool-info"><div class="tool-name">Nmap — Network Scanner</div>
+          <div class="tool-desc">The most widely used network scanning tool — maps every device and open port on your network</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-free">Free</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Nmap (Network Mapper) discovers every device on a network, identifies open ports, detects operating systems, and identifies running services. It's been used in major films (The Matrix, Mr. Robot, Snowden) and is the first tool almost every security professional runs on a new engagement. Free and open-source.</div>
+        <div class="tutorial-block"><div class="tutorial-label">BASIC COMMANDS</div>
+          <ul class="tutorial-steps">
+            <li>Scan your local network: nmap 192.168.1.0/24 (replace with your subnet)</li>
+            <li>Scan specific host for open ports: nmap -p- 192.168.1.1</li>
+            <li>Detect OS and services: nmap -A 192.168.1.1</li>
+            <li>Quick scan (100 most common ports): nmap -F 192.168.1.1</li>
+            <li>Use Zenmap for a graphical interface: comes with Nmap on Windows/Mac</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://nmap.org" target="_blank" rel="noopener">Get Nmap</a>
+        <div class="tool-note">⚠ Only scan networks you own or have explicit written authorization to test.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">03</span>
+          <div class="tool-info"><div class="tool-name">Router Default Credentials</div>
+          <div class="tool-desc">Every router model ships with a default username and password — most people never change them</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">Router manufacturers ship devices with a default admin username and password printed in the manual. Lists of these defaults are publicly available online. If you haven't changed your router's admin password, anyone on your network can access the admin panel with the default credentials — and potentially intercept all your traffic.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO SECURE YOUR ROUTER</div>
+          <ul class="tutorial-steps">
+            <li>Type 192.168.1.1 (or 192.168.0.1) in your browser to access your router admin panel</li>
+            <li>Look up your router model's default credentials at routerpasswords.com</li>
+            <li>Log in and immediately change the admin password to a strong unique one</li>
+            <li>Change the WiFi password from the default while you're in there</li>
+            <li>Disable WPS (Wi-Fi Protected Setup) — it's a known vulnerability on most routers</li>
+          </ul>
+        </div>
+        <a class="tool-link" href="https://routerpasswords.com" target="_blank" rel="noopener">Default Router Passwords</a>
+        <div class="tool-note">⚠ Only test on your own router. Accessing routers you don't own is illegal.</div>
+      </div>
+    </div>
+
+    <div class="tool-item" data-tags="security privacy">
+      <div class="tool-header" onclick="toggleTool(this)">
+        <div class="tool-left"><span class="tool-num">04</span>
+          <div class="tool-info"><div class="tool-name">Public WiFi Attack Awareness</div>
+          <div class="tool-desc">What actually happens on unencrypted public WiFi — and how to protect yourself</div>
+          <div class="tool-tags"><span class="tag tag-security">Security</span><span class="tag tag-privacy">Privacy</span></div></div>
+        </div><span class="tool-chevron">▼</span>
+      </div>
+      <div class="tool-body">
+        <div class="tool-full-desc">On unencrypted public WiFi, a man-in-the-middle attack positions an attacker between you and the router. They can see all traffic. Even WPA2-encrypted public WiFi has risks — an attacker who knows the password can decrypt your traffic. Evil Twin attacks create fake hotspots with names like "Starbucks_Free_WiFi" to capture credentials.</div>
+        <div class="tutorial-block"><div class="tutorial-label">HOW TO STAY SAFE</div>
+          <ul class="tutorial-steps">
+            <li>Always use a VPN on public WiFi — this encrypts your tunnel regardless of the network</li>
+            <li>Verify the exact network name with staff before connecting — attackers use similar names</li>
+            <li>Use HTTPS-only sites (look for the padlock) — HTTP traffic is readable on any network</li>
+            <li>Enable "Ask to Join Networks" on iPhone — prevents auto-joining unknown networks</li>
+            <li>Turn off WiFi entirely when not using it — prevents background connections to remembered networks</li>
+          </ul>
+        </div>
+        <div class="tool-note">⚠ For defensive awareness only. Never conduct attacks on networks you don't own.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /categories -->
+</main>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PERSONAL MEDIA VAULT -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="vault-section" id="media-vault">
+  <div class="container">
+    <div class="vault-header">
+      <div class="vault-title-row">
+        <div>
+          <div class="logo-line" style="margin-bottom:6px;">// PERSONAL //</div>
+          <h2 class="vault-title">Media Vault</h2>
+          <p class="vault-sub">Paste any URL — saved locally in your browser, never leaves your device</p>
+        </div>
+        <button class="vault-toggle-btn" id="vault-toggle-btn" onclick="toggleVault()">+ Add Link</button>
+      </div>
+
+      <div class="vault-add-form" id="vault-add-form" style="display:none;">
+        <div class="vault-form-row">
+          <input type="text" id="vault-name" placeholder="Name  (e.g. Tubi, NFL Stream...)" autocomplete="off" spellcheck="false">
+          <input type="url" id="vault-url" placeholder="https://..." autocomplete="off" spellcheck="false">
+          <select id="vault-cat">
+            <option value="movies">Movies</option>
+            <option value="tv">TV / Shows</option>
+            <option value="sports">Live Sports</option>
+            <option value="anime">Anime</option>
+            <option value="live">Live TV</option>
+            <option value="other">Other</option>
+          </select>
+          <button onclick="addVaultLink()" class="vault-save-btn">Save</button>
+        </div>
+        <div class="vault-error" id="vault-error"></div>
+      </div>
+    </div>
+
+    <div class="vault-filter-row" id="vault-filters">
+      <button class="vault-filter active" data-vf="all" onclick="filterVault('all',this)">All</button>
+      <button class="vault-filter" data-vf="movies" onclick="filterVault('movies',this)">Movies</button>
+      <button class="vault-filter" data-vf="tv" onclick="filterVault('tv',this)">TV / Shows</button>
+      <button class="vault-filter" data-vf="sports" onclick="filterVault('sports',this)">Live Sports</button>
+      <button class="vault-filter" data-vf="anime" onclick="filterVault('anime',this)">Anime</button>
+      <button class="vault-filter" data-vf="live" onclick="filterVault('live',this)">Live TV</button>
+      <button class="vault-filter" data-vf="other" onclick="filterVault('other',this)">Other</button>
+    </div>
+
+    <div class="vault-grid" id="vault-grid"></div>
+    <div class="vault-empty" id="vault-empty">
+      <div class="vault-empty-icon">[ ]</div>
+      <div class="vault-empty-text">No links saved yet — click "+ Add Link" above</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vault-section {
+  border-top: 1px solid var(--border);
+  padding: 48px 0 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.vault-header { margin-bottom: 24px; }
+
+.vault-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.vault-title {
+  font-family: var(--display);
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 900;
+  color: var(--text-bright);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.vault-title span { color: var(--pink); text-shadow: 0 0 20px var(--pink); }
+
+.vault-sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+.vault-toggle-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: 1px solid var(--pink);
+  border-radius: 2px;
+  background: rgba(255,110,180,0.08);
+  color: var(--pink);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vault-toggle-btn:hover {
+  background: rgba(255,110,180,0.18);
+  box-shadow: 0 0 12px rgba(255,110,180,0.25);
+}
+
+.vault-toggle-btn.active { background: rgba(255,110,180,0.2); }
+
+.vault-add-form {
+  background: var(--bg2);
+  border: 1px solid rgba(255,110,180,0.15);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 4px;
+}
+
+.vault-form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vault-form-row input,
+.vault-form-row select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-bright);
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.vault-form-row input:focus,
+.vault-form-row select:focus { border-color: var(--pink); }
+
+#vault-name { flex: 2; min-width: 160px; }
+#vault-url  { flex: 3; min-width: 200px; }
+#vault-cat  { flex: 1; min-width: 120px; }
+
+.vault-form-row select option { background: var(--bg3); }
+
+.vault-save-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border: 1px solid var(--pink);
+  border-radius: 3px;
+  background: rgba(255,110,180,0.1);
+  color: var(--pink);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.vault-save-btn:hover { background: rgba(255,110,180,0.22); }
+
+.vault-error {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--red);
+  margin-top: 8px;
+  min-height: 16px;
+}
+
+.vault-filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.vault-filter {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 13px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.vault-filter:hover { border-color: var(--pink); color: var(--pink); }
+
+.vault-filter.active {
+  background: rgba(255,110,180,0.1);
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.vault-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px;
+  position: relative;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vault-card:hover {
+  border-color: rgba(255,110,180,0.3);
+  background: var(--bg3);
+}
+
+.vault-card-cat {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pink);
+  opacity: 0.7;
+}
+
+.vault-card-name {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-bright);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.vault-card-url {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vault-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.vault-open-btn {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 7px 0;
+  border: 1px solid var(--pink);
+  border-radius: 2px;
+  background: rgba(255,110,180,0.08);
+  color: var(--pink);
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.vault-open-btn:hover { background: rgba(255,110,180,0.2); }
+.vault-open-btn::after { content: ' ↗'; }
+
+.vault-del-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,61,90,0.2);
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255,61,90,0.5);
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.vault-del-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(255,61,90,0.08);
+}
+
+.vault-empty {
+  text-align: center;
+  padding: 48px 0;
+  font-family: var(--mono);
+  color: var(--text-dim);
+  display: none;
+}
+
+.vault-empty-icon {
+  font-size: 32px;
+  color: rgba(255,110,180,0.3);
+  margin-bottom: 12px;
+  letter-spacing: 4px;
+}
+
+.vault-empty-text { font-size: 12px; letter-spacing: 1px; }
+</style>
+
+<script>
+(function() {
+  var STORAGE_KEY = 'codex_vault_v1';
+  var currentVaultFilter = 'all';
+  var formOpen = false;
+
+  function loadLinks() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e) { return []; }
+  }
+
+  function saveLinks(links) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(links)); }
+    catch(e) {}
+  }
+
+  function catLabel(c) {
+    var map = { movies:'Movies', tv:'TV / Shows', sports:'Live Sports', anime:'Anime', live:'Live TV', other:'Other' };
+    return map[c] || c;
+  }
+
+  function renderVault() {
+    var links = loadLinks();
+    var grid = document.getElementById('vault-grid');
+    var empty = document.getElementById('vault-empty');
+
+    var filtered = currentVaultFilter === 'all'
+      ? links
+      : links.filter(function(l) { return l.cat === currentVaultFilter; });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      grid.innerHTML = filtered.map(function(link, i) {
+        var realIndex = links.indexOf(link);
+        var displayUrl = link.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        if (displayUrl.length > 30) displayUrl = displayUrl.substring(0, 30) + '...';
+        return '<div class="vault-card" data-index="' + realIndex + '">' +
+          '<div class="vault-card-cat">' + catLabel(link.cat) + '</div>' +
+          '<div class="vault-card-name">' + escHtml(link.name) + '</div>' +
+          '<div class="vault-card-url">' + escHtml(displayUrl) + '</div>' +
+          '<div class="vault-card-actions">' +
+            '<a class="vault-open-btn" href="' + escHtml(link.url) + '" target="_blank" rel="noopener">Open</a>' +
+            '<button class="vault-del-btn" onclick="deleteVaultLink(' + realIndex + ')" title="Remove">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  window.toggleVault = function() {
+    formOpen = !formOpen;
+    var form = document.getElementById('vault-add-form');
+    var btn  = document.getElementById('vault-toggle-btn');
+    form.style.display = formOpen ? 'block' : 'none';
+    btn.textContent = formOpen ? '✕ Close' : '+ Add Link';
+    btn.classList.toggle('active', formOpen);
+    if (formOpen) document.getElementById('vault-name').focus();
+  };
+
+  window.addVaultLink = function() {
+    var name = document.getElementById('vault-name').value.trim();
+    var url  = document.getElementById('vault-url').value.trim();
+    var cat  = document.getElementById('vault-cat').value;
+    var err  = document.getElementById('vault-error');
+
+    if (!name) { err.textContent = 'Enter a name for this link.'; return; }
+    if (!url)  { err.textContent = 'Paste a URL.'; return; }
+
+    // Auto-add https:// if missing
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+    err.textContent = '';
+    var links = loadLinks();
+    links.unshift({ name: name, url: url, cat: cat, added: Date.now() });
+    saveLinks(links);
+
+    document.getElementById('vault-name').value = '';
+    document.getElementById('vault-url').value  = '';
+    document.getElementById('vault-name').focus();
+    renderVault();
+  };
+
+  window.deleteVaultLink = function(index) {
+    var links = loadLinks();
+    links.splice(index, 1);
+    saveLinks(links);
+    renderVault();
+  };
+
+  window.filterVault = function(cat, btn) {
+    currentVaultFilter = cat;
+    document.querySelectorAll('.vault-filter').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    renderVault();
+  };
+
+  // Save on Enter key in URL field
+  document.addEventListener('DOMContentLoaded', function() {
+    var urlInput = document.getElementById('vault-url');
+    if (urlInput) {
+      urlInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') window.addVaultLink();
+      });
+    }
+    var nameInput = document.getElementById('vault-name');
+    if (nameInput) {
+      nameInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') document.getElementById('vault-url').focus();
+      });
+    }
+  });
+
+  // Init
+  renderVault();
+})();
+</script>
+
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-content">
+    <div class="footer-text">// INTERNET CODEX v2.0 // INSPIRED BY ARIACODEZ //</div>
+    <div class="footer-disclaimer">FOR EDUCATIONAL PURPOSES ONLY. USE RESPONSIBLY AND LAWFULLY.</div>
+  </div>
+</div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var activeFilter = 'all';
+  var searchTimeout = null;
+
+  // ── TOGGLE CATEGORY ──
+  window.toggleCat = function(header) {
+    var cat = header.parentElement;
+    cat.classList.toggle('open');
+  };
+
+  // ── TOGGLE TOOL ──
+  window.toggleTool = function(header) {
+    var item = header.parentElement;
+    item.classList.toggle('open');
+  };
+
+  // ── FILTER BUTTONS ──
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter');
+      runFilter();
+    });
+  });
+
+  // ── SEARCH ──
+  var searchInput = document.getElementById('search');
+  searchInput.addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(runFilter, 150);
+  });
+
+  function runFilter() {
+    var query = searchInput.value.toLowerCase().trim();
+    var totalVisible = 0;
+    var categories = document.querySelectorAll('.category');
+
+    categories.forEach(function(cat) {
+      var catTag = cat.getAttribute('data-cat') || '';
+      var catMatches = (activeFilter === 'all') || (catTag === activeFilter);
+
+      if (!catMatches) {
+        cat.classList.add('hidden');
+        return;
+      }
+
+      var items = cat.querySelectorAll('.tool-item');
+      var visibleInCat = 0;
+
+      items.forEach(function(item) {
+        var tags = (item.getAttribute('data-tags') || '').split(' ');
+        var tagMatch = (activeFilter === 'all') || tags.indexOf(activeFilter) !== -1;
+
+        if (!tagMatch) {
+          item.classList.add('hidden');
+          return;
+        }
+
+        if (!query) {
+          item.classList.remove('hidden');
+          visibleInCat++;
+          return;
+        }
+
+        var text = item.innerText.toLowerCase();
+        if (text.indexOf(query) !== -1) {
+          item.classList.remove('hidden');
+          visibleInCat++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (visibleInCat === 0) {
+        cat.classList.add('hidden');
+      } else {
+        cat.classList.remove('hidden');
+        totalVisible += visibleInCat;
+        // Auto-open on search
+        if (query) {
+          cat.classList.add('open');
+        }
+      }
+    });
+
+    // Update results info
+    var info = document.getElementById('results-info');
+    if (query || activeFilter !== 'all') {
+      var allItems = document.querySelectorAll('.tool-item:not(.hidden)');
+      info.innerHTML = 'Showing <span>' + allItems.length + '</span> entries';
+    } else {
+      info.innerHTML = '';
+    }
+
+    // No results
+    var allHidden = document.querySelectorAll('.category:not(.hidden)').length === 0;
+    document.getElementById('no-results').style.display = allHidden ? 'block' : 'none';
+  }
+
+  // ── COUNT TOTAL ──
+  var total = document.querySelectorAll('.tool-item').length;
+  var el = document.getElementById('total-tools');
+  if (el) el.textContent = total;
+
+  // ── KEYBOARD: ESC to clear search ──
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      runFilter();
+      searchInput.blur();
+    }
+  });
+
+  // ── PREVENT section body from closing when clicking tool link ──
+  document.querySelectorAll('.tool-link').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
